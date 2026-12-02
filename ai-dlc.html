@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI-DLC とは | unremoted.com</title>
+<meta name="description" content="AIが作り、人が決める開発方式 AI-DLC。非エンジニアの方にも、開発の進め方と実績をご紹介します。">
+<link rel="canonical" href="https://www.unremoted.com/ai-dlc">
+<link rel="icon" href="favicon.ico">
+<link rel="apple-touch-icon" href="favicon.ico">
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/site.js"></script>
+</head>
+<body>
+<header class="site-header">
+  <div class="container header-inner">
+    <div class="header-left">
+      <button type="button" class="icon-btn theme-toggle" aria-label="ダークモードに切り替え"><svg class="icon icon-sun" aria-hidden="true"><use href="assets/icons.svg#sun"></use></svg><svg class="icon icon-moon" aria-hidden="true"><use href="assets/icons.svg#moon"></use></svg></button>
+      <button type="button" class="icon-btn menu-toggle" aria-label="メニューを開く" aria-expanded="false" aria-controls="mobile-menu"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#menu"></use></svg></button>
+      <a class="brand" href="./">unremoted.com</a>
+    </div>
+    <nav class="nav-desktop" aria-label="メインメニュー">
+        <a href="./">Home</a>
+        <a href="ai-dlc" aria-current="page">AI-DLC</a>
+        <a href="prof">Profile</a>
+        <a href="times">Times</a>
+        <a href="contact">Contact</a>
+    </nav>
+  </div>
+</header>
+<div class="menu-overlay"></div>
+<aside id="mobile-menu" class="drawer" aria-label="メニュー">
+  <div class="drawer-head">
+    <a class="brand" href="./">unremoted.com</a>
+    <button type="button" class="icon-btn drawer-close" aria-label="メニューを閉じる"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#x"></use></svg></button>
+  </div>
+  <nav aria-label="スマホ用メニュー">
+    <ul>
+        <li><a href="./">ホーム</a></li>
+        <li><a href="ai-dlc" aria-current="page">AI-DLC</a></li>
+        <li><a href="prof">会社概要</a></li>
+        <li><a href="contact">お問合せ</a></li>
+        <li><a href="style">開発スタイル</a></li>
+        <li><a href="times">時系列</a></li>
+    </ul>
+  </nav>
+  <div class="drawer-foot"><button type="button" class="icon-btn theme-toggle" aria-label="ダークモードに切り替え"><svg class="icon icon-sun" aria-hidden="true"><use href="assets/icons.svg#sun"></use></svg><svg class="icon icon-moon" aria-hidden="true"><use href="assets/icons.svg#moon"></use></svg></button></div>
+</aside>
+
+<main class="page-main">
+  <div class="container medium">
+    <div class="panel doc">
+      <div>
+        <h1 class="doc-title">AI-DLC とは</h1>
+      </div>
+
+      <div class="summary">
+        <p class="summary-label">このページの要約</p>
+        <div class="summary-body">
+        <p>システム開発では、人が作りたいものを定め、設計し、プログラムを書き、実行とテストを経て、サービスの提供を始めます。</p>
+        <p>生成 AI の登場で、このシステム開発のライフサイクルを、AI が支援して、開発の効率を高めることが可能になりました。</p>
+        <p>AI-DLC は、「人が主役で、AI が支援する」という役割を、逆転させたワークフローです。</p>
+        <p>人は、やりたいことを伝え、AI の質問に答え、成果物を確認して承認します。AI は、計画から、成果物の生成、テスト、運用の準備まで、進めます。</p>
+        </div>
+      </div>
+
+      <nav id="toc" class="toc" aria-label="コンテンツ一覧">
+        <p class="toc-label">コンテンツ一覧</p>
+        <ol>
+          <li><a href="#about">AI-DLC とは</a></li>
+          <li><a href="#difference">従来の開発との違い</a></li>
+          <li><a href="#flow">開発の流れ</a></li>
+          <li><a href="#why">なぜ、人が意図したものができるのか</a></li>
+          <li><a href="#results">実際の開発実績</a></li>
+          <li><a href="#involve">非エンジニアの方に関わっていただける点</a></li>
+          <li><a href="#contact">お問い合わせ</a></li>
+          <li><a href="#engineers">エンジニアの方へ</a></li>
+        </ol>
+      </nav>
+
+      <section id="about" class="doc-section">
+        <h2 class="sec-title">AIが作り、人が決める開発方式です。</h2>
+        <p class="body-text">AI-DLC（AI-Driven Development Life Cycle、AI主導の開発ライフサイクル）は、AWS が提唱している開発の進め方です。</p>
+        <p class="body-text">従来の開発では、人が設計し、人がプログラムを書き、AI は補助役でした。AI-DLC では役割が逆になります。<strong>AI が計画を立て、作業を進め、人は「何を作りたいか」「これでよいか」を判断します。</strong></p>
+        <p class="body-text">進め方は、次のとおりシンプルです。</p>
+        <ol class="list">
+          <li>AI が、作りたいものについて質問します</li>
+          <li>人が、その質問に答えます</li>
+          <li>AI が、そのステージの成果物（要件の整理、設計、プログラムなど）を作ります</li>
+          <li>人が、内容を確認して修正を依頼し、問題なければ承認して、次のステージへ進みます</li>
+        </ol>
+        <p class="body-text">プログラミングの知識がなくても、「何を作りたいか」を言葉にして、出てきたものを確認できれば、開発に参加できます。</p>
+        <p class="back-top"><a href="#toc">↑ コンテンツ一覧に戻る</a></p>
+      </section>
+
+      <section id="difference" class="doc-section divided">
+        <h2 class="sec-title">作る速さと、変更に強い見通しの良さが違います。</h2>
+        <div class="table-wrap">
+          <table class="table w-640">
+            <thead>
+              <tr>
+                <th></th>
+                <th>従来の開発</th>
+                <th>AI-DLC</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row"><span class="line">スピード</span></th>
+                <td>チームの人数やスキルによって変わりますが、テストを含む約8千行のプログラムを作るだけでも、数週間かかります</td>
+                <td>要件整理、設計、実装、テストまで含めて、約8千行の authlab が約2日で完成しました</td>
+              </tr>
+              <tr>
+                <th scope="row"><span class="line">経緯の追いやすさ</span><span class="line">（トレーサビリティ）</span></th>
+                <td>「なぜそう作ったのか」が担当者の頭の中や、散らばった資料に残りがちです</td>
+                <td>「なぜ作るか」から「できたと言える条件」まで、すべてが紐づいて残ります</td>
+              </tr>
+              <tr>
+                <th scope="row"><span class="line">人の役割</span></th>
+                <td>業務と要求を理解し、設計、プログラム作成、テストを行い、システムを利用者に届ける</td>
+                <td>質問に答え、成果物を確認して承認し、全ての成果物に対する責任を負う</td>
+              </tr>
+              <tr>
+                <th scope="row"><span class="line">AI の役割</span></th>
+                <td>補助役</td>
+                <td>計画を立て、設計からコード作成、テスト、利用者への公開まで進める主役</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3 class="sub-title">紐づいているもの</h3>
+        <p class="body-text">AI-DLC では、次の項目がつながった状態で残ります。</p>
+        <ul class="list">
+          <li>開発の意図（なぜ作るのか）</li>
+          <li>要件（何ができればよいか）</li>
+          <li>ユーザーストーリー（誰が何のために使うか）</li>
+          <li>ユニット（機能のまとまり）と、その間・内側での取り決め（契約）</li>
+          <li>完成条件と、成功とみなす条件</li>
+        </ul>
+        <p class="body-text">つながっているので、<strong>何かが足りないとき、余計なものが生まれたとき、何かを変えたときに、どこへ影響するかがすぐにわかります。</strong></p>
+        <p class="back-top"><a href="#toc">↑ コンテンツ一覧に戻る</a></p>
+      </section>
+
+      <section id="flow" class="doc-section divided">
+        <h2 class="sec-title">一本道で進みます。人は「答える」と「確認する」だけです。</h2>
+        <p class="body-text">AI-DLC には、4つのフェーズと33のステージがあります。すべてのステージを通るとは限りません。目的に合わせて「プラン」を選ぶと、通るステージが決まります。</p>
+
+        <h3 class="sub-title">プランごとに通るステージ</h3>
+        <div class="grid-2">
+          <div class="card-soft">
+            <p class="card-title">PoC（試作）</p>
+            <p class="card-text soft">実現できるかを、最短で試す</p>
+          </div>
+          <div class="card-soft">
+            <p class="card-title">最短（エクスプレス）</p>
+            <p class="card-text soft">要件からコードとテストまでの、最短ルート</p>
+          </div>
+          <div class="card-soft">
+            <p class="card-title">MVP（最初の製品）</p>
+            <p class="card-text soft">最初の製品を、運用の手前まで作る</p>
+          </div>
+          <div class="card-soft">
+            <p class="card-title">エンタープライズ</p>
+            <p class="card-text soft">監査や規制への対応が必要な開発も含む、すべてのステージを通る</p>
+          </div>
+        </div>
+
+        <div class="table-wrap mb-2">
+          <table class="table w-720">
+            <thead>
+              <tr>
+                <th>フェーズ</th>
+                <th>ステージ</th>
+                <th class="center">PoC（試作）</th><th class="center">最短（エクスプレス）</th><th class="center">MVP（最初の製品）</th><th class="center">エンタープライズ</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><th scope="rowgroup" rowspan="3" class="rowgroup">準備（3）</th><td>ワークスペースの用意</td><td class="mark"><span aria-label="通る">◯</span></td><td class="mark"><span aria-label="通る">◯</span></td><td class="mark"><span aria-label="通る">◯</span></td><td class="mark"><span aria-label="通る">◯</span></td></tr>
+              <tr><td>状態の確認</td><td class="mark"><span aria-label="通る">◯</span></td><td class="mark"><span aria-label="通る">◯</span></td><td class="mark"><span aria-label="通る">◯</span></td><td class="mark"><span aria-label="通る">◯</span></td></tr>
+              <tr><td>状態の初期化</td><td class="mark"><span aria-label="通る">◯</span></td><td class="mark"><span aria-label="通る">◯</span></td><td class="mark"><span aria-label="通る">◯</span></td><td class="mark"><span aria-label="通る">◯</span></td></tr>
+              <tr><th scope="rowgroup" rowspan="7" class="rowgroup">意図の整理（7）</th><td>意図の把握</td><td class="mark"><span aria-label="通る">◯</span></td><td class="mark"></td><td class="mark"><span aria-label="通る">◯</span></td><td class="mark"><span aria-label="通る">◯</span></td></tr>
+              <tr><td>市場調査</td><td class="mark"></td><td class="mark"></td><td class="mark"></td><td class="mark"><span aria-label="通る">◯</span></td></tr>
+              <tr><td>実現性の確認</td><td class="mark"></td><td class="mark"></td><td class="mark"><span aria-label="通る">◯</span></td><td class="mark"><span aria-label="通る">◯</span></td></tr>
+              <tr><td>範囲の定義</td><td class="mark"></td><td class="mark"></td><td class="mark"><span aria-label="通る">◯</span></td><td class="mark"><span aria-label="通る">◯</span></td></tr>
+              <tr><td>チーム編成</td><td class="mark"></td><td class="mark"></td><td class="mark"></td><td class="mark"><span aria-label="通る">◯</span></td></tr>
+              <tr><td>ラフモックアップ（画面の下書き）</td><td class="mark"></td><td class="mark"></td><td class="mark"><span aria-label="通る">◯</span></td><td class="mark"><span aria-label="通る">◯</span></td></tr>
+              <tr><td>承認と引き継ぎ</td><td class="mark"></td><td class="mark"></td><td class="mark"></td><td class="mark"><span aria-label="通る">◯</span></td></tr>
+              <tr><th scope="rowgroup" rowspan="9" class="rowgroup">要件の整理（9）</th><td>既存システムの分析</td><td class="mark"><span aria-label="通る">◯</span></td><td class="mark"><span aria-label="通る">◯</span></td><td class="mark"><span aria-label="通る">◯</span></td><td class="mark"><span aria-label="通る">◯</span></td></tr>
+              <tr><td>開発チームの決まりごと・やり方の調査</td><td class="mark"></td><td class="mark"></td><td class="mark"><span aria-label="通る">◯</span></td><td class="mark"><span aria-label="通る">◯</span></td></tr>
+              <tr><td>要件の分析</td><td class="mark"><span aria-label="通る">◯</span></td><td class="mark"><span aria-label="通る">◯</span></td><td class="mark"><span aria-label="通る">◯</span></td><td class="mark"><span aria-label="通る">◯</span></td></tr>
+              <tr><td>ユーザーストーリー（誰が何のために使うか）</td><td class="mark"></td><td class="mark"></td><td class="mark"><span aria-label="通る">◯</span></td><td class="mark"><span aria-label="通る">◯</span></td></tr>
+              <tr><td>詳細モックアップ（画面の仕上げ案）</td><td class="mark"></td><td class="mark"></td><td class="mark"><span aria-label="通る">◯</span></td><td class="mark"><span aria-label="通る">◯</span></td></tr>
+              <tr><td>業務の分析とまとまり（コンポーネント）の設計</td><td class="mark"></td><td class="mark"></td><td class="mark"><span aria-label="通る">◯</span></td><td class="mark"><span aria-label="通る">◯</span></td></tr>
+              <tr><td>機能のまとまり（ユニット）への分割</td><td class="mark"></td><td class="mark"></td><td class="mark"><span aria-label="通る">◯</span></td><td class="mark"><span aria-label="通る">◯</span></td></tr>
+              <tr><td>ユニット同士の取り決めの設計</td><td class="mark"></td><td class="mark"></td><td class="mark"><span aria-label="通る">◯</span></td><td class="mark"><span aria-label="通る">◯</span></td></tr>
+              <tr><td>独立して構築できる作業単位（Bolt）への分割と、作業計画</td><td class="mark"></td><td class="mark"></td><td class="mark"><span aria-label="通る">◯</span></td><td class="mark"><span aria-label="通る">◯</span></td></tr>
+              <tr><th scope="rowgroup" rowspan="7" class="rowgroup">構築（7）</th><td>機能設計</td><td class="mark"></td><td class="mark"></td><td class="mark"><span aria-label="通る">◯</span></td><td class="mark"><span aria-label="通る">◯</span></td></tr>
+              <tr><td>非機能要件（速さ・安全性などの条件）</td><td class="mark"></td><td class="mark"></td><td class="mark"><span aria-label="通る">◯</span></td><td class="mark"><span aria-label="通る">◯</span></td></tr>
+              <tr><td>非機能設計</td><td class="mark"></td><td class="mark"></td><td class="mark"><span aria-label="通る">◯</span></td><td class="mark"><span aria-label="通る">◯</span></td></tr>
+              <tr><td>インフラ設計（動かす土台の設計）</td><td class="mark"></td><td class="mark"></td><td class="mark"><span aria-label="通る">◯</span></td><td class="mark"><span aria-label="通る">◯</span></td></tr>
+              <tr><td>コード生成</td><td class="mark"><span aria-label="通る">◯</span></td><td class="mark"><span aria-label="通る">◯</span></td><td class="mark"><span aria-label="通る">◯</span></td><td class="mark"><span aria-label="通る">◯</span></td></tr>
+              <tr><td>ビルドとテスト</td><td class="mark"><span aria-label="通る">◯</span></td><td class="mark"><span aria-label="通る">◯</span></td><td class="mark"><span aria-label="通る">◯</span></td><td class="mark"><span aria-label="通る">◯</span></td></tr>
+              <tr><td>CI パイプライン（自動で確認する仕組み）</td><td class="mark"></td><td class="mark"></td><td class="mark"><span aria-label="通る">◯</span></td><td class="mark"><span aria-label="通る">◯</span></td></tr>
+              <tr><th scope="rowgroup" rowspan="7" class="rowgroup">運用の整理（7）</th><td>デプロイパイプライン（公開の自動化）</td><td class="mark"></td><td class="mark"><span aria-label="通る">◯</span></td><td class="mark"></td><td class="mark"><span aria-label="通る">◯</span></td></tr>
+              <tr><td>環境の用意</td><td class="mark"></td><td class="mark"></td><td class="mark"></td><td class="mark"><span aria-label="通る">◯</span></td></tr>
+              <tr><td>デプロイ実行（公開）</td><td class="mark"></td><td class="mark"><span aria-label="通る">◯</span></td><td class="mark"></td><td class="mark"><span aria-label="通る">◯</span></td></tr>
+              <tr><td>監視の整備</td><td class="mark"></td><td class="mark"><span aria-label="通る">◯</span></td><td class="mark"></td><td class="mark"><span aria-label="通る">◯</span></td></tr>
+              <tr><td>障害対応</td><td class="mark"></td><td class="mark"></td><td class="mark"></td><td class="mark"><span aria-label="通る">◯</span></td></tr>
+              <tr><td>性能の検証</td><td class="mark"></td><td class="mark"></td><td class="mark"></td><td class="mark"><span aria-label="通る">◯</span></td></tr>
+              <tr><td>フィードバックと最適化</td><td class="mark"></td><td class="mark"></td><td class="mark"></td><td class="mark"><span aria-label="通る">◯</span></td></tr>
+              <tr class="sum"><th scope="row" colspan="2">通るステージの数</th><td class="bold">8</td><td class="bold">10</td><td class="bold">23</td><td class="bold">33</td></tr>
+              <tr class="sum"><th scope="row" colspan="2">各ステージの詳しさ</th><td>最小限</td><td>最小限</td><td>標準</td><td>最も詳しい</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <ul class="notes">
+          <li>※ ◯ は、そのプランで通るステージです。空欄は通りません。</li>
+          <li>※ ◯ のステージでも、条件に当てはまらないときは、自動でスキップされます。たとえば「既存システムの分析」は、すでにあるシステムがあるときだけ動きます。</li>
+          <li>※ 準備の3ステージは、どの開発でも必ず行います。</li>
+          <li>※ このほかに、不具合修正やセキュリティ対応などの専用のプランと、ステージを自由に組み合わせるプランもあります。</li>
+        </ul>
+
+        <h3 class="sub-title">各ステージの進み方は同じです</h3>
+        <ol class="list">
+          <li>AI が質問する</li>
+          <li>人が答える</li>
+          <li>AI が成果物を作る</li>
+          <li>人が確認して、「承認」か「修正の依頼」を選ぶ（最初は修正になることが多く、何度かやり取りして仕上げます）</li>
+          <li>承認すると、次のステージへ進む</li>
+        </ol>
+        <p class="back-top"><a href="#toc">↑ コンテンツ一覧に戻る</a></p>
+      </section>
+
+      <section id="why" class="doc-section divided">
+        <h2 class="sec-title">AI が勝手に決めて進まないので、人が意図したものができます。</h2>
+        <p class="body-text">人は、成果物を1行も書きません。それでも、人が意図したものができるのは、AI-DLC が、次の4つの決まりで進むからです。</p>
+        <ol class="list loose">
+          <li><strong>人の答えが、根拠として残ります。</strong>成果物の各記述には、どの質問への答えが元になっているかを示す印が付きます。人が答えていない、確かめていないことには、その印が付き、区別されます。</li>
+          <li><strong>人が承認するまで、次に進みません。</strong>各ステージの終わりに、承認するか、変更を頼むかを選びます。違っていれば、やり直してもらえます。最初の PoC では、変更を頼んだ回数が、全部で6回ありました。</li>
+          <li><strong>承認したものが、次の作業の元になります。</strong>要件には番号が付き、作られたプログラムやテストとの対応まで、記録されます。決めたことが、あとの作業で抜け落ちていないかを、確かめられます。</li>
+          <li><strong>決まっていないことは、そう書かれます。</strong>「未確認」「申し送り事項」として、次のステージに引き継がれます。黙って、AI の想像で埋められることはありません。</li>
+        </ol>
+        <p class="back-top"><a href="#toc">↑ コンテンツ一覧に戻る</a></p>
+      </section>
+
+      <section id="results" class="doc-section divided">
+        <h2 class="sec-title">人間は1行も書いていません。それでも、半日から2日ほどで動くものができました。</h2>
+        <p class="body-text">AI-DLC で開発した2つの実績をご紹介します。どちらも成果物はすべて AI が作成しました。人が行ったのは次の2つだけです。</p>
+        <ul class="list mb-6">
+          <li>AI からの質問に答える</li>
+          <li>各ステージの成果物を確認し、必要な修正を依頼してから、次へ進めることを承認する</li>
+        </ul>
+
+        <div class="callout">
+          <p class="card-title">PoC（ポック）とは</p>
+          <p class="card-text">Proof of Concept の略で、「本格的に作る前に、小さく試作して実現できるかを確かめること」です。AI-DLC には、この試作のための「PoC プラン」があり、必要なステージだけを通ります（前の表の「PoC（試作）」の列です）。今回の2つの実績は、どちらも、まず PoC プランで開発したものです。</p>
+        </div>
+
+        <h3 class="sub-title">authlab で通った道</h3>
+        <p class="body-text">実績として紹介する authlab では、PoC プランで、次のステージを通りました。PoC プランは8ステージですが、authlab は新規の開発なので、「既存システムの分析」を除く7ステージでした。</p>
+        <div class="table-wrap">
+          <table class="table w-560">
+            <thead>
+              <tr>
+                <th>フェーズ</th>
+                <th>通ったステージ</th>
+                <th>何をしたか</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>準備</td>
+                <td>ワークスペースの用意、状態の確認、状態の初期化</td>
+                <td>どの開発でも必ず行う、準備の3ステージ</td>
+              </tr>
+              <tr>
+                <td>意図の整理</td>
+                <td>意図の把握</td>
+                <td>「何のために、誰のために作るか」を、AI の質問に答えて整理</td>
+              </tr>
+              <tr>
+                <td>要件の整理</td>
+                <td>要件の分析</td>
+                <td>「何ができればよいか」と、できたと言える条件を整理</td>
+              </tr>
+              <tr>
+                <td>構築</td>
+                <td>コード生成</td>
+                <td>作業単位（Bolt）ごとに、AI が計画とコードを作り、人はその成果物（計画書、単体試験の結果を含む要約）を確認して承認</td>
+              </tr>
+              <tr>
+                <td>構築</td>
+                <td>ビルドとテスト</td>
+                <td>テストを実行し、実際の環境に公開して動作を確認</td>
+              </tr>
+              <tr>
+                <td>運用の整理</td>
+                <td>（PoC プランでは行いません）</td>
+                <td></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="grid-2 gap-4">
+          <div class="card-soft p-5">
+            <p class="card-kicker">① Webアプリ</p>
+            <h3 class="card-name">authlab</h3>
+            <p class="card-text mb-4">認証方式（ログインの仕組み）を一通り試せるサイトです。PoC の開発期間は約2日で、すでに公開しています。</p>
+            <a class="link-ext" href="https://authpoc.unrlab.com/" target="_blank" rel="noopener noreferrer">authpoc.unrlab.com<svg class="icon" aria-hidden="true"><use href="assets/icons.svg#external-link"></use></svg></a>
+          </div>
+          <div class="card-soft p-5">
+            <p class="card-kicker">② タブレットアプリ</p>
+            <h3 class="card-name">nekoasobi</h3>
+            <p class="card-text">タブレット端末で、ネコを遊ばせるアプリです。発案者の飼い主さんと PoC を回し始めた、その日のうちに、ネコが遊び始めました。その後、PoC を3回重ねて検証し、4回目では、リファクタ（既存のアプリの作り直し）のプランを元にして、製品として一般公開するために必要なステージを追加しながら、製品化を進めています。</p>
+          </div>
+        </div>
+        <p class="back-top"><a href="#toc">↑ コンテンツ一覧に戻る</a></p>
+      </section>
+
+      <section id="involve" class="doc-section divided">
+        <h2 class="sec-title">非エンジニアの方にも、関わっていただけます。</h2>
+        <p class="body-text">開発の最初の「意図の把握」ステージの実例です。「チャットアプリを作りたい」という一言から、AI が質問を重ねて、作る目的と範囲をまとめていきました。人が関わったのは、次の4つの場面です。</p>
+        <ol class="stack mb-4">
+          <li class="card-soft">
+            <p class="card-title">1. 選んで答える</p>
+            <p class="card-text">質問は、A〜D の選択肢から選ぶ形式です。たとえば「主に誰が使いますか」という質問に、「一般に公開して、不特定の利用者に使ってもらう」を選びます。専門用語は使いません。</p>
+          </li>
+          <li class="card-soft">
+            <p class="card-title">2. 食い違いや抜けを、AI が見つけて聞き直す</p>
+            <p class="card-text">たとえば、身近な利用者の意見について「自分の判断だけで決める」と「意見を参考にする」の両方を選ぶと、AI は「この2つは食い違います」と聞き直します。「会話やデータを自分たちで管理したい」という不満が機能の範囲に入っていないときも、AI が「含めますか」と確認します。人は、聞かれたことに答えて決めるだけです。</p>
+          </li>
+          <li class="card-soft">
+            <p class="card-title">3. まとめを確認して、承認する</p>
+            <p class="card-text">AI がまとめた内容を読んで、「この内容でよい」か「修正してほしい」を選びます。</p>
+          </li>
+          <li class="card-soft">
+            <p class="card-title">4. すべての記述に、根拠の質問番号が付く</p>
+            <p class="card-text">成果物の文には、「[Q10]」のように、根拠にした質問の番号が付きます。後から「なぜこう書いてあるのか」をたどれます。</p>
+          </li>
+        </ol>
+        <p class="back-top"><a href="#toc">↑ コンテンツ一覧に戻る</a></p>
+      </section>
+
+      <section id="contact" class="doc-section divided">
+        <h2 class="sec-title">まずは、気軽にご相談ください。</h2>
+        <p class="body-text">「こんなものを作りたい」「AI-DLC で進める開発に興味がある」といったご相談を、お待ちしています。企画の段階や、まだ形になっていないお話でも大丈夫です。</p>
+        <p class="body-text">すでにあるシステムのオープン化（モダナイズ）についても、ご相談ください。</p>
+        <p class="body-text"><strong>AI-DLC の経験があるエンジニアがいらっしゃらない場合も、ご安心ください。</strong>アンリモートが、AI-DLC を理解したエンジニアとして伴走し、お手伝いします。</p>
+        <p class="body-text">AI が成果物を作ることで、従来の開発と比較すると、開発コストは下げられます。今まで予算がネックになって開発を見送っていた案件も、AI-DLC で、実現性を再確認してみませんか？</p>
+        <p class="body-text mb-8">AI-DLC は新しい開発手法であり、あなたの案件に適用できるのか、判断しにくいこともあると思います。そんなときのための PoC です。<strong>ぜひ一度、あなたの案件を PoC で検証しておきませんか。</strong></p>
+        <div class="cta">
+          <a class="btn btn-lg" href="mailto:aidlc@unremoted.com"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#mail"></use></svg>メールで相談する</a>
+          <div class="cta-address">
+            <span>aidlc@unremoted.com</span>
+            <button type="button" class="copy-btn" data-copy="aidlc@unremoted.com" aria-label="メールアドレスをコピー"><svg class="icon icon-copy" aria-hidden="true"><use href="assets/icons.svg#copy"></use></svg><svg class="icon icon-check" aria-hidden="true"><use href="assets/icons.svg#check"></use></svg></button>
+          </div>
+        </div>
+        <p class="cta-note">アンリモート合同会社</p>
+        <p class="back-top"><a href="#toc">↑ コンテンツ一覧に戻る</a></p>
+      </section>
+
+      <section id="engineers" class="doc-section divided">
+        <h2 class="sec-title">エンジニアの方へ</h2>
+        <p class="body-text">AI-DLC の各ステージで、どんな成果物が作られ、何が定義されるのかを、実際の開発の成果物をもとに紹介しています。</p>
+        <a class="link-arrow" href="ai-dlc-susume">AI-DLC のススメ<span aria-hidden="true">→</span></a>
+        <p class="back-top"><a href="#toc">↑ コンテンツ一覧に戻る</a></p>
+      </section>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <p>We are unremoted.com</p>
+  </div>
+</footer>
+</body>
+</html>

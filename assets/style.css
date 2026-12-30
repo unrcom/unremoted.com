@@ -404,6 +404,28 @@ html.dark .table tbody th { color: var(--fg-strong); }   /* 暗い表示では�
 html.dark .table .sum td.bold { color: var(--fg-strong); }
 .table td.nowrap { white-space: nowrap; }
 .table th .line { display: block; }
+/* 狭い画面では、1 行ずつ縦に並べる表（列の名前は td の data-label から出す） */
+@media (max-width: 767.98px) {
+  .table.stacked { min-width: 0; }
+  .table.stacked thead { display: none; }
+  .table.stacked, .table.stacked tbody, .table.stacked tr, .table.stacked tbody th, .table.stacked td { display: block; }
+  .table.stacked tbody th { background: var(--bg-tag); white-space: normal; }
+  .table.stacked th .line { display: inline; }
+  .table.stacked tbody tr:first-child th { border-top: 0; }
+  .table.stacked td::before { content: attr(data-label); display: block; margin-bottom: .25rem; font-size: .75rem; line-height: 1rem; color: var(--fg-muted); }
+}
+/* 狭い画面では、フェーズの列をなくして、見出しの行にする表（ステージの表） */
+.table.stages .narrow { display: none; }
+@media (max-width: 767.98px) {
+  .table.stages { min-width: 0; table-layout: fixed; }
+  .table.stages .wide { display: none; }
+  .table.stages tr.narrow { display: table-row; }
+  .table.stages th.narrow { display: table-cell; }
+  .table.stages tr.narrow th { background: var(--bg-tag); }
+  .table.stages th, .table.stages td { padding: .625rem .5rem .625rem .75rem; white-space: normal; }
+  .table.stages thead th.center, .table.stages td.mark, .table.stages .sum td { width: 2.875rem; padding-inline: 0; }
+  .table.stages thead th.center, .table.stages .sum td:not(.bold) { font-size: .6875rem; line-height: 1rem; }
+}
 
 /* 小さなカード */
 .card-soft { border: 1px solid var(--border-inner); border-radius: .5rem; padding: 1rem; background: var(--bg-soft); }

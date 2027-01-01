@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AI-DLC のススメ | unremoted.com</title>
-<meta name="description" content="AI-DLC の各ステージで、どんな成果物が作られ、何が定義されるのか。実際の開発（nekoasobi）の成果物をもとに、エンジニア向けに紹介します。">
+<meta name="description" content="AI-DLC で3つのアプリを開発して得た知見を、エンジニア向けにまとめました。">
 <link rel="canonical" href="https://www.unremoted.com/ai-dlc-susume">
 <link rel="icon" href="favicon.ico">
 <link rel="apple-touch-icon" href="favicon.ico">
@@ -58,554 +58,508 @@
       <div class="summary">
         <p class="summary-label">このページの要約</p>
         <div class="summary-body">
-        <p>AI-DLC は、ステージごとに、成果物（Markdown ファイル）を作りながら進みます。成果物の各記述には、根拠となった質問の番号が付き、要件の番号は、コードとテストまで引き継がれます。人は、各ステージの成果物を確認し、変更を指示し、承認して、次へ進めます。</p>
-        <p>このページでは、ネコを遊ばせるアプリの最初の PoC を題材に、各ステージで、どんな成果物が作られ、何が定義されるのかを紹介します。</p>
-        <p>PoC は、依頼を受けた当日に動き、発案者のネコで試せました。PoC のコードは捨てずに育て、4順目で、一般公開に向けて進めています。</p>
+        <p>このページでは、AI-DLC の開発実績から得た知見をまとめました。PoC が成功した Webアプリと、製品化に成功した2つのスマートフォンアプリの記録をもとにしています。</p>
         </div>
       </div>
 
       <nav id="toc" class="toc" aria-label="コンテンツ一覧">
         <p class="toc-label">コンテンツ一覧</p>
         <ol>
-          <li><a href="#intro">各ステージで、どんな成果物が作られるか</a></li>
-          <li><a href="#intent-capture">intent-capture（意図の把握）</a></li>
-          <li><a href="#rough-mockups">rough-mockups（ラフモックアップ）</a></li>
-          <li><a href="#requirements-analysis">requirements-analysis（要件の分析）</a></li>
-          <li><a href="#refined-mockups">refined-mockups（詳細モックアップ）</a></li>
-          <li><a href="#code-generation">code-generation（コード生成）</a></li>
-          <li><a href="#build-and-test">build-and-test（ビルドとテスト）</a></li>
-          <li><a href="#poc-result">PoC の結果</a></li>
-          <li><a href="#status">4順目：いまの状況</a></li>
-          <li><a href="#numbering">付番ルール</a></li>
-          <li><a href="#common">ステージをまたいで共通の仕組み</a></li>
+          <li><a href="#trials">試行錯誤の記録</a></li>
+          <li><a href="#stages">各ステージで作られる成果物</a></li>
+          <li><a href="#poc-result">PoC で分かったこと</a></li>
+          <li><a href="#numbering">質問からテストまで、番号でたどれる</a></li>
+          <li><a href="#parallel">ユニットは、並列に開発できる</a></li>
+          <li><a href="#knowhow">AI-DLC 開発ノウハウ</a></li>
         </ol>
       </nav>
 
-      <section id="intro" class="doc-section">
-        <h2 class="sec-title">各ステージで、どんな成果物が作られるか</h2>
-        <p class="body-text">AI-DLC は、ステージごとに成果物（Markdown ファイル）を作りながら進みます。このページでは、実際の開発（ネコを遊ばせるアプリ nekoasobi の最初の PoC）の成果物をもとに、ステージごとに、どんな成果物があり、何が定義されるのかを紹介します。</p>
-        <p class="body-text">この開発は、アプリの発案者で、ネコの飼い主さんでもある方と一緒に進めました。Inception フェーズまでの質問には、発案者本人が答えています。依頼を受けた当日の14時ごろに始めて、22時ごろには、発案者のネコが、できたアプリで遊んでいました。</p>
-        <p class="body-text">成果物は、<code class="code-inline">aidlc/spaces/default/intents/&lt;日付-名前&gt;/&lt;フェーズ&gt;/&lt;ステージ&gt;/</code>に置かれます。たとえば<code class="code-inline">261103-cat-play-app/ideation/intent-capture/</code>です。どのステージにも<code class="code-inline">memory.md</code>があり、見出しは「Interpretations / Deviations / Tradeoffs / Open questions」の4つです。</p>
-        <p class="back-top"><a href="#toc">↑ コンテンツ一覧に戻る</a></p>
-      </section>
-
-      <section id="intent-capture" class="doc-section divided">
-        <h2 class="sec-title">intent-capture（意図の把握）</h2>
-        <p class="body-text">「ネコが遊べるアプリを作りたい」という一言から、AI が質問を重ねて、作る目的と範囲をまとめるステージです。PoC なので、何を確かめれば成功とするか（成功指標）も、ここで決めます。</p>
-
+      <section id="trials" class="doc-section">
+        <h2 class="sec-title">試行錯誤の記録</h2>
+        <p class="body-text">AI-DLC をどう進めると良いかを、毎回探しながら作りました。</p>
         <div class="stack mb-8">
-          <div class="card-soft">
-            <p class="card-title">何のために</p>
-            <p class="card-text">YouTube のネコ向け動画は、ネコが画面に触れると、止まる、スキップされる、別の動画に移動してしまう。ネコが熱中して遊べるアプリを作り、ネコの体験を良くする。</p>
+          <div class="card-soft p-5">
+            <h3 class="card-title">authlab</h3>
+            <p class="card-text">AI-DLC の PoC プランを1回まわすだけで、どのくらいのアプリが作れるかを試したものです。</p>
           </div>
-          <div class="card-soft">
-            <p class="card-title">誰のために</p>
-            <p class="card-text">ネコ。同じ悩みを持つ飼い主（将来）。PoC で試す、知り合いの飼い主。</p>
+          <div class="card-soft p-5">
+            <h3 class="card-title">ネコあそび</h3>
+            <p class="card-text mb-4">ネコが画面の獲物を追いかけて遊ぶ、ゲームのようなアプリです。はじめに PoC プランを3回まわし、少しずつコードを足して、土台を作りました。そのあと、AI-DLC の全33ステージのうち20ステージを使って、App Store の審査に通るアプリに仕上げました。2026-12-20 に最初の版を公開し、その後もアップデートを公開しています。</p>
+            <p class="card-text">これまでに結果が出た Apple と Google の審査は、すべて1回で通りました。AI-DLC で、ストアの審査に通るアプリを作れることが分かりました。</p>
           </div>
-          <div class="card-soft">
-            <p class="card-title">PoC の成功指標</p>
-            <ul class="list indent-5 tight small flush">
-              <li>1回あたり5分以上、途中で止められずに遊び続けられる</li>
-              <li>ネコが画面に触れても、停止・スキップ・別の画面への移動が1回も起きない</li>
-              <li>自分のネコ1匹で、YouTube の動画と3回ずつ比べて、遊び続けた時間の平均が、アプリのほうが長い</li>
-            </ul>
-          </div>
-          <div class="card-soft">
-            <p class="card-title">PoC の範囲</p>
-            <ul class="list indent-5 tight small flush">
-              <li><span class="semibold">含める:</span> アカウント登録・ログイン、遊んだ時間の記録・統計、知り合いの飼い主による試用</li>
-              <li><span class="semibold">含めない:</span> 課金、アプリストアでの公開</li>
-            </ul>
+          <div class="card-soft p-5">
+            <h3 class="card-title">ネコあるき</h3>
+            <p class="card-text mb-4">GPS の位置情報を記録し、GPS アートや、行程の振り返りができるアプリです。ネコあそびでは、AI-DLC の儀式を重視しすぎて、必要以上に時間とトークンを使いました（最初に公開した版までに、ネコあそびは約191時間・出力1,900万トークン以上、ネコあるきは約8時間・出力約99万トークンでした）。その反省から、1回のワークフローの中で、要件定義へ9回、コード生成へ3回戻りながら、必要な機能を作り込みました。</p>
+            <p class="card-text">その結果、開発を始めた翌日に App Store の審査に出し、その翌々日に公開できました。審査は1回で通りました。1回のワークフローでコードを育てるやり方でも、審査に通るアプリを作れることが分かりました。</p>
           </div>
         </div>
-
-        <h3 class="sub-title">成果物</h3>
-        <div class="artifact">
-          <p><code class="code-inline">intent-capture-questions.md</code><span class="summary-text">質問（全15問）と回答、まとめの確認、前提の確認</span></p>
-        </div>
-        <div class="artifact">
-          <p><code class="code-inline">intent-statement.md</code><span class="summary-text">作る目的と範囲を1枚にまとめた文書</span></p>
-          <ul class="list small tight">
-            <li>Problem Statement（問題の定義）</li>
-            <li>Target Customer（対象の利用者）</li>
-            <li>Success Metrics（成功の指標）</li>
-            <li>Initiative Trigger（きっかけ）</li>
-            <li>Initial Scope Signal（範囲の初期シグナル）</li>
-            <li>Assumptions &amp; Open Questions（申し送り事項）</li>
-          </ul>
-        </div>
-        <div class="artifact">
-          <p><code class="code-inline">stakeholder-map.md</code><span class="summary-text">関係者と、その関心事・役割をまとめた文書</span></p>
-          <ul class="list small tight">
-            <li>Key Stakeholders and Interests（主な関係者と関心事）</li>
-            <li>Decision-Makers vs. Influencers（決める人と意見を出す人）</li>
-            <li>Communication Requirements（共有・報告の取り決め）</li>
-            <li>Assumptions &amp; Open Questions（申し送り事項）</li>
-          </ul>
-        </div>
-        <p class="back-top"><a href="#toc">↑ コンテンツ一覧に戻る</a></p>
-      </section>
-
-      <section id="rough-mockups" class="doc-section divided">
-        <h2 class="sec-title">rough-mockups（ラフモックアップ）</h2>
-        <p class="body-text">画面の下書きを作るステージです。PoC プランには含まれず、この開発では、画面の下書きが必要だったので、PoC に追加しました。</p>
-        <div class="stack mb-8">
-          <div class="card-soft">
-            <p class="card-title">画面は6つ</p>
-            <p class="card-text">ログイン／新規登録、ホーム、遊び画面（ネコが見る画面）、飼い主メニュー、遊びの結果、記録。</p>
-          </div>
-          <div class="card-soft">
-            <p class="card-title">ネコの画面には、ボタンもリンクもない</p>
-            <p class="card-text">ネコが誤って触っても、画面が切り替わらないようにするためです。飼い主の操作は、別の入口に分けています。</p>
-          </div>
-          <div class="card-soft">
-            <p class="card-title">「（提案）」は、AI の案</p>
-            <p class="card-text">AI が補った案には「（提案）」と付け、人が確認したものと区別します。</p>
-          </div>
-          <div class="card-soft">
-            <p class="card-title">決まっていないことは、次に送る</p>
-            <p class="card-text">「未確認の点（詳細モックアップで確定）」として、次のステージに申し送ります。</p>
-          </div>
-        </div>
-
-        <h3 class="sub-title">成果物</h3>
-        <div class="artifact">
-          <p><code class="code-inline">rough-mockups-questions.md</code><span class="summary-text">質問（全9問）と回答、まとめの確認</span></p>
-        </div>
-        <div class="artifact">
-          <p><code class="code-inline">user-flow.md</code><span class="summary-text">画面のつながりと、場面ごとの流れ</span></p>
-          <ul class="list small tight">
-            <li>画面のつながり</li>
-            <li>Flow 1 はじめて使う</li>
-            <li>Flow 2 ネコを遊ばせる</li>
-            <li>Flow 3 遊びを途中で終える</li>
-            <li>Flow 4 記録を見る</li>
-          </ul>
-        </div>
-        <div class="artifact">
-          <p><code class="code-inline">wireframes.md</code><span class="summary-text">画面ごとの下書き（配置の略図、部品、状態、アクセシビリティ）</span></p>
-          <ul class="list small tight">
-            <li>前提</li>
-            <li>情報の構成</li>
-            <li>S1〜S6（画面ごと）</li>
-            <li>未確認の点（詳細モックアップで確定）</li>
-          </ul>
-        </div>
-        <p class="back-top"><a href="#toc">↑ コンテンツ一覧に戻る</a></p>
-      </section>
-
-      <section id="requirements-analysis" class="doc-section divided">
-        <h2 class="sec-title">requirements-analysis（要件の分析）</h2>
-        <p class="body-text">意図とラフモックアップをもとに、作るものの要件（機能要件と非機能要件）を、番号と合格の基準を付けて書くステージです。</p>
-        <div class="stack mb-8">
-          <div class="card-soft">
-            <p class="card-title">要件は、番号と合格の基準が付く</p>
-            <p class="card-text">機能要件は7グループ（FR1〜FR7）、非機能要件は6つ（NFR1〜NFR6）。各要件に、合格の基準（Given / When / Then）と、出典（どの質問や文書から来たか）が付きます。</p>
-          </div>
-          <div class="card-soft">
-            <p class="card-title">成功指標を、測れる基準にする</p>
-            <p class="card-text">例：「α」は、飼い主が10回描いて8回以上開く。ネコが10分遊ぶのを3回行って、意図せず開くのは0回。</p>
-          </div>
-          <div class="card-soft">
-            <p class="card-title">質問は8問</p>
-            <p class="card-text">自動で終えるまでの秒数、複数のネコの記録、音、対応端末など、要件にするために決める必要があることを聞かれます。</p>
-          </div>
-          <div class="card-soft">
-            <p class="card-title">作らないものも書く</p>
-            <p class="card-text">「対象外」に、課金とストア公開、ネコごとの記録の区別、遊びの上限時間などを書きます。</p>
-          </div>
-          <div class="card-soft">
-            <p class="card-title">決まっていないことは、次に送る</p>
-            <p class="card-text">「未確定の点」に残して、詳細モックアップで決めます。</p>
-          </div>
-        </div>
-
-        <h3 class="sub-title">成果物</h3>
-        <div class="artifact">
-          <p><code class="code-inline">requirements-analysis-questions.md</code><span class="summary-text">質問（全8問）と回答、まとめの確認</span></p>
-        </div>
-        <div class="artifact">
-          <p><code class="code-inline">requirements.md</code><span class="summary-text">要件を1つにまとめた文書</span></p>
-          <ul class="list small tight">
-            <li>元になった文書</li>
-            <li>意図の分析</li>
-            <li>機能要件（FR1 アカウント 〜 FR7 記録を保存できないとき）</li>
-            <li>非機能要件（NFR1〜NFR6）</li>
-            <li>制約</li>
-            <li>前提</li>
-            <li>対象外</li>
-            <li>未確定の点</li>
-            <li>Assumptions &amp; Open Questions（申し送り事項）</li>
-          </ul>
-        </div>
-        <div class="artifact">
-          <p><code class="code-inline">traceability.json</code><span class="summary-text">要件の ID の一覧と、グループとの親子関係</span></p>
-        </div>
-        <p class="back-top"><a href="#toc">↑ コンテンツ一覧に戻る</a></p>
-      </section>
-
-      <section id="refined-mockups" class="doc-section divided">
-        <h2 class="sec-title">refined-mockups（詳細モックアップ）</h2>
-        <p class="body-text">ラフモックアップと要件で決まっていなかったことを決め、画面と部品を、状態や色まで詳しく書くステージです。PoC プランには含まれず、この開発で追加しました。</p>
-        <div class="stack mb-8">
-          <div class="card-soft">
-            <p class="card-title">画面と要件の対応表</p>
-            <p class="card-text">S1〜S6 に、新規登録（S1b）と遊ぶ前の案内（S2a）が加わりました。どの画面がどの要件（FR / NFR）を満たすかを、表にします。</p>
-          </div>
-          <div class="card-soft">
-            <p class="card-title">ラフの「（提案）」と未確認の点を、質問で決める</p>
-            <p class="card-text">例：飼い主メニューは、10秒操作がなければ自動で閉じる。「α」は、大きさを問わず、一筆で描く。遊び画面の背景は、飼い主が暗い・明るいを選べる。</p>
-          </div>
-          <div class="card-soft">
-            <p class="card-title">部品ごとに、状態を書く</p>
-            <p class="card-text">「α」の判定、遊び場、飼い主メニュー、保存状態の表示などの部品ごとに、状態（States）、入力（Props）、アクセシビリティを書きます。</p>
-          </div>
-          <div class="card-soft">
-            <p class="card-title">ネコの画面と飼い主の画面で、基準を分ける</p>
-            <p class="card-text">ネコが見分けやすい青と黄色を使います。アクセシビリティの確認項目は、飼い主の画面が対象で、ネコの画面は「対象外とした点」に分けて書きます。</p>
-          </div>
-        </div>
-
-        <h3 class="sub-title">成果物</h3>
-        <div class="artifact">
-          <p><code class="code-inline">refined-mockups-questions.md</code><span class="summary-text">質問（全6問）と回答、まとめの確認</span></p>
-        </div>
-        <div class="artifact">
-          <p><code class="code-inline">mockups.md</code><span class="summary-text">画面ごとの詳細なモックアップ</span></p>
-          <ul class="list small tight">
-            <li>画面と要件の対応</li>
-            <li>S1 ログイン／S1b 新規登録</li>
-            <li>S2 ホーム／S2a 遊ぶ前の案内</li>
-            <li>S3 遊び画面（背景が暗いとき／明るいとき）</li>
-            <li>S4 飼い主メニュー</li>
-            <li>S5 遊びの結果</li>
-            <li>S6 記録</li>
-            <li>まだ決めていない点</li>
-          </ul>
-        </div>
-        <div class="artifact">
-          <p><code class="code-inline">interaction-spec.md</code><span class="summary-text">部品ごとの状態と動き</span></p>
-          <ul class="list small tight">
-            <li>遊び1回の状態の移り変わり</li>
-            <li>「α」の判定（AlphaGesture）</li>
-            <li>遊び場（PlayField）</li>
-            <li>飼い主メニュー（OwnerMenu）</li>
-            <li>保存状態の表示（SaveStatus）</li>
-            <li>遊びの設定（PlaySettings）、記録の一覧（RecordList）、確認ダイアログ</li>
-          </ul>
-        </div>
-        <div class="artifact">
-          <p><code class="code-inline">design-system-mapping.md</code><span class="summary-text">色・文字・間隔と大きさ・部品の対応・動き</span></p>
-        </div>
-        <div class="artifact">
-          <p><code class="code-inline">accessibility-checklist.md</code><span class="summary-text">アクセシビリティの確認項目</span></p>
-          <ul class="list small tight">
-            <li>飼い主の画面</li>
-            <li>ネコの画面</li>
-            <li>対象外とした点</li>
-          </ul>
-        </div>
-        <p class="back-top"><a href="#toc">↑ コンテンツ一覧に戻る</a></p>
-      </section>
-
-      <section id="code-generation" class="doc-section divided">
-        <h2 class="sec-title">code-generation（コード生成）</h2>
-        <p class="body-text">要件と詳細モックアップをもとに、計画を立てて、アプリのコードとテストを作るステージです。</p>
-        <div class="stack mb-8">
-          <div class="card-soft">
-            <p class="card-title">先に計画を作り、そのとおりにコードを書く</p>
-            <p class="card-text">計画は17ステップ。土台、データの形、保存とやりとり、遊びのきまり、サーバー側の窓口、画面、仕上げの順です。</p>
-          </div>
-          <div class="card-soft">
-            <p class="card-title">PoC では、計画そのものの承認は省略</p>
-            <p class="card-text">PoC の範囲では、コードを作る前に計画の承認を求められません。質問ファイルには、省略した記録だけが残ります。ステージの終わりの承認は、ほかのステージと同じように求められます。</p>
-          </div>
-          <div class="card-soft">
-            <p class="card-title">テストの約束（Testing Contract）</p>
-            <p class="card-text">計画に、テストの約束を書きます。PoC では、要件ごとに1件以上、部品ごとに正常系1件以上です。計画では約30件でしたが、実際には105件になりました。</p>
-          </div>
-          <div class="card-soft">
-            <p class="card-title">テストは、ワークフローが書いて動かす</p>
-            <p class="card-text">テストは、AI-DLC のワークフロー（AI のエージェント）が、書いて、動かします。人間は、結果（成功と失敗の件数）を確認するだけです。16ファイル・105件が、すべて成功しました。</p>
-          </div>
-          <div class="card-soft">
-            <p class="card-title">完了条件のカバレッジと、実際のカバレッジ</p>
-            <p class="card-text">AI-DLC の標準の決まり（org.md に「Framework defaults」として書かれています）では、mvp などのプランは、行カバレッジ 80% 以上と、マージ前の CI での実行が、テストの完了条件です。チームの決まり（team.md）で、変えることもできます。PoC は、カバレッジの下限がなく、テストの数だけが決まっています。そのため、ワークフローは、カバレッジを測っていません。あとから、PoC の最終版（v0.0.0。122件のテスト）で測ると、行カバレッジは 86.6%、文は 84.3%、分岐は 80.7%、関数は 80.7% でした。要件の対応は、36件のすべてに、満たしているソースファイルがあることを確かめています。</p>
-          </div>
-          <div class="card-soft">
-            <p class="card-title">要件が、どのファイルで満たされたかを記録</p>
-            <p class="card-text">36件の要件（FR30件、NFR6件）のすべてについて、その要件を満たしているコードの場所（ソースファイル。.ts、.tsx、.json、.sql）を、traceability.json に残します。例：FR3.1（「α」の判定）→ src/domain/alphaGesture.ts、FR1.2（ログイン）→ app/login.tsx。</p>
-          </div>
-          <div class="card-soft">
-            <p class="card-title">計画と違ったことも記録</p>
-            <p class="card-text">例：音のパッケージを、expo-av から expo-audio に変えました。使っている Expo のバージョンでは、expo-av が使えなかったためです。</p>
-          </div>
-        </div>
-
-        <h3 class="sub-title">成果物</h3>
-        <div class="artifact">
-          <p><code class="code-inline">code-generation-plan.md</code><span class="summary-text">コードを作る計画</span></p>
-          <ul class="list small tight">
-            <li>Summary</li>
-            <li>前提と入力</li>
-            <li>構成</li>
-            <li>Steps（土台／データの形／保存とやりとり／遊びのきまり／サーバー側の窓口／画面／仕上げ）</li>
-            <li>要件とステップの対応</li>
-            <li>Testing Contract</li>
-          </ul>
-        </div>
-        <div class="artifact">
-          <p><code class="code-inline">code-summary.md</code><span class="summary-text">作ったものの要約</span></p>
-          <ul class="list small tight">
-            <li>使ったもの</li>
-            <li>作ったファイル</li>
-            <li>主な判断</li>
-            <li>テストの結果</li>
-            <li>書いたが動かしていないテスト・動かしていない確認</li>
-            <li>計画からの変更</li>
-            <li>実機での確認が必要なこと</li>
-          </ul>
-        </div>
-        <div class="artifact">
-          <p><code class="code-inline">unit-test-instructions.md</code><span class="summary-text">テストの道具、動かすコマンド、テストの数と範囲、モックの使い方</span></p>
-        </div>
-        <div class="artifact">
-          <p><code class="code-inline">traceability.json</code><span class="summary-text">要件の ID ごとの、満たしているソースファイル（.ts、.tsx、.json、.sql）</span></p>
-        </div>
-        <div class="artifact">
-          <p><code class="code-inline">code-generation-questions.md</code><span class="summary-text">計画の承認の記録（この開発では、承認を省略）</span></p>
-        </div>
-        <p class="back-top"><a href="#toc">↑ コンテンツ一覧に戻る</a></p>
-      </section>
-
-      <section id="build-and-test" class="doc-section divided">
-        <h2 class="sec-title">build-and-test（ビルドとテスト）</h2>
-        <p class="body-text">作ったコードをビルドして、テストを動かし、実機で動作を確かめて、結果を記録するステージです。ここは、人間との共同作業になります。PoC の最後のステージです。</p>
-        <div class="stack mb-8">
-          <div class="card-soft">
-            <p class="card-title">人間と一緒に、環境を作る</p>
-            <p class="card-text">この開発は、保存先（BaaS）に Supabase を使っています。Claude Code は、Supabase を直接操作できません。そこで、必要なコマンドや手順（テーブルを作る SQL、接続先の設定など）を作って、人間に実行を促し、結果を受け取る、という作業を繰り返して、環境を作りました。</p>
-          </div>
-          <div class="card-soft">
-            <p class="card-title">AWS に配備するなら</p>
-            <p class="card-text">AI-DLC は、AWS への配備を想定した作りです。infrastructure-design で IaC（CDK、Terraform、CloudFormation など）の方針を決め、environment-provisioning で AWS の環境を作る、というステージがあります。この開発では、AWS を使っていないので、試していません。</p>
-          </div>
-          <div class="card-soft">
-            <p class="card-title">ビルドとテストを実行して、結果を記録</p>
-            <p class="card-text">型の確かめ、iOS・Android 向けのビルド、テスト（18ファイル・122件）が、すべて成功しました。</p>
-          </div>
-          <div class="card-soft">
-            <p class="card-title">要件ごとに、満たしているソースファイルがあるかを確かめる</p>
-            <p class="card-text">36件すべてに、その要件を満たしているソースファイルがあり、判定は「合格」でした。</p>
-          </div>
-          <div class="card-soft">
-            <p class="card-title">発案者のネコで、その日のうちに確かめる</p>
-            <p class="card-text">アプリの発案者は、ネコの飼い主さんでもあります。依頼を受けた当日の14時ごろに始めて、22時ごろには、発案者のネコが、できたアプリで遊んでいました。</p>
-          </div>
-          <div class="card-soft">
-            <p class="card-title">実機で、合格の基準を確かめる</p>
-            <p class="card-text">例：「α」を10回描いて9回開いた（合格の基準は8回以上）。遊び画面は、自動ロックの設定でも暗くならなかった。電波がない間の記録は、電波が戻ってから送られた。</p>
-          </div>
-          <div class="card-soft">
-            <p class="card-title">動作確認で見つかったことは、依頼して直す</p>
-            <p class="card-text">実機で見て、ネズミの足音、ものの速さや大きさなどを、依頼して直しました。直した内容は、build-and-test-summary.md に記録されます。</p>
-          </div>
-          <div class="card-soft">
-            <p class="card-title">確かめていないことは、確かめていないと書く</p>
-            <p class="card-text">例：アクセスガイドでアプリの外に出ないか。「未確認（本人の判断）」として残ります。</p>
-          </div>
-        </div>
-
-        <h3 class="sub-title">成果物</h3>
-        <div class="artifact">
-          <p><code class="code-inline">build-instructions.md</code><span class="summary-text">ビルドの手順</span></p>
-          <ul class="list small tight">
-            <li>必要なもの</li>
-            <li>依存の入れ方</li>
-            <li>環境の準備</li>
-            <li>ビルド（バンドル）</li>
-            <li>動かし方</li>
-            <li>ビルドの確かめ方</li>
-            <li>よくあるつまずき</li>
-          </ul>
-        </div>
-        <div class="artifact">
-          <p><code class="code-inline">test-results.md</code><span class="summary-text">テストと実機での確認の結果</span></p>
-          <ul class="list small tight">
-            <li>ビルド</li>
-            <li>単体テスト</li>
-            <li>カバレッジ</li>
-            <li>実機での確認</li>
-            <li>組み立てたアプリ</li>
-            <li>最新の自動テスト</li>
-            <li>動かしていない確認</li>
-            <li>Target Verification Matrix</li>
-          </ul>
-        </div>
-        <div class="artifact">
-          <p><code class="code-inline">build-and-test-summary.md</code><span class="summary-text">ビルドとテストの要約</span></p>
-          <ul class="list small tight">
-            <li>ビルドの状態</li>
-            <li>作ったテストの種類</li>
-            <li>動作確認で直したこと</li>
-            <li>残っていること</li>
-          </ul>
-        </div>
-        <div class="artifact">
-          <p><code class="code-inline">cross-unit-traceability.md</code><span class="summary-text">要件の ID ごとに、作ったステージとファイルを示す表（判定付き）</span></p>
-        </div>
-        <p class="back-top"><a href="#toc">↑ コンテンツ一覧に戻る</a></p>
-      </section>
-
-      <section id="poc-result" class="doc-section divided">
-        <h2 class="sec-title">PoC の結果</h2>
-        <p class="body-text">最初の PoC で、できたアプリを、発案者のネコに試してもらった結果です。</p>
-        <div class="stack">
-          <div class="card-soft">
-            <p class="card-title">結果：ネコは獲物をタップせず、画面を見つめていた</p>
-            <p class="card-text">成功指標は、ネコが1回5分以上、遊び続けることでした。実際には、獲物をタップすることはなく、15分ほど、画面を「見つめる」だけでした。</p>
-          </div>
-          <div class="card-soft">
-            <p class="card-title">見られた行動</p>
-            <p class="card-text">獲物が動いて画面の外に出ると、タブレットの外側を前足で触ったり、画面の裏に回ったりしていました。</p>
-          </div>
-          <div class="card-soft">
-            <p class="card-title">推測</p>
-            <p class="card-text">YouTube のネコ向け動画は、画面を触ると止まってしまいます。ネコは、画面を触らないようにしているのではないか、と考えています（推測です）。</p>
-          </div>
-          <div class="card-soft">
-            <p class="card-title">気づいたこと：「遊ぶ」の定義が曖昧だった</p>
-            <p class="card-text">「遊ぶ」とは、獲物をタップすることだ、と暗黙のうちに考えていました。しかし、実際のネコは、見つめて、獲物が画面の外に出ると反応していました。この動作も「遊び」と定義していれば、5分遊んだ、という成功指標は、達成できていました。</p>
-          </div>
-          <div class="card-soft">
-            <p class="card-title">PoC のコードは、捨てずに育てる</p>
-            <p class="card-text">一般には、PoC のコードは、確かめたら捨てるもの、と整理されます。品質の足りない作りが、そのまま製品に残るのを避けるためです。AI-DLC では、ここが逆転します。PoC のコードを捨てずに、AI がリファクタリングして、育てていけます。技術検証済みのコードを、維持する仕組みとしても、理にかなっています。この開発でも、同じアプリを、PoC のあとも育てています。</p>
-          </div>
-          <div class="card-soft">
-            <p class="card-title">2順目：獲物の作りを変える、技術の試し</p>
-            <p class="card-text">最初の PoC では、獲物の動きを簡易な仕組みで作っていたため、獲物の種類を増やす、出現頻度や匹数を調整する、動きを変える、といったことが、すべてプログラムの変更になりました。そこで、2順目では、「獲物が一体ずつ、自分で状態を切り替えて動く作り」に変えて、獲物の種類や動き方を、データで組み立てられるかを確かめました。これにより、獲物を種類ごとに大量に出せるようになり、さまざまな技術検証ができるようになりました。iPad では、画面に出した計測表示で、獲物30匹と50匹のそれぞれを30秒間測りました。1秒あたりの描画コマ数（fps）の平均は、30匹で60.0、50匹で59.3 で、合格の目安（58以上）を満たしています。</p>
-          </div>
-          <div class="card-soft">
-            <p class="card-title">3順目：見つめている間も、遊びを続ける</p>
-            <p class="card-text">最初の PoC の結果を受けて、PoC の3順目を始めました。ネコは、触らずに見つめていても、触らない時間の上限（最長300秒）に達すると、遊びが止まってしまいました。そこで、画面に触られたかではなく、カメラで、ネコが「見ている」「映っている」「いない」のどれかを判定して、見ている間は、触られなくても遊びを続ける作りを、試しました。さらに、「見ている」から「映っている」に変わったときは、ネコが飽きてきたと判定して、獲物の動きを大きく変える仕組みも、加えました。</p>
-          </div>
-        </div>
-        <p class="back-top"><a href="#toc">↑ コンテンツ一覧に戻る</a></p>
-      </section>
-
-      <section id="status" class="doc-section divided">
-        <h2 class="sec-title">4順目：いまの状況</h2>
-        <p class="body-text">4順目は、一般公開に向けたすべての作業を行います。既存のアプリを作り直す refactor のプランで、21ステージ（準備の3ステージを含む）を通します。作るものは、10のユニット（U1〜U10）に分けて進めています。 2026年12月1日の時点で、15ステージが終わり、code-generation を進めています。</p>
-        <div class="table-wrap mb-0">
-          <table class="table w-560">
+        <div class="table-wrap mb-2">
+          <table class="table w-640 stacked apps">
             <thead>
               <tr>
-                <th>フェーズ</th>
-                <th>ステージ</th>
-                <th>状態</th>
+                <th></th>
+                <th>authlab</th>
+                <th>ネコあそび</th>
+                <th>ネコあるき</th>
               </tr>
             </thead>
             <tbody>
               <tr>
-                <td class="nowrap">Ideation</td>
-                <td>intent-capture、rough-mockups</td>
-                <td class="nowrap">完了</td>
+                <th scope="row">1回目</th>
+                <td data-label="authlab"><ul class="facts"><li><span class="key">バージョン:</span> 0.0</li><li><span class="key">要件:</span> 7種類の認証方式を、1つのサイトで試せるようにする</li><li><span class="key">要件数:</span> 43件</li><li><span class="key">ステージ数:</span> 7</li><li><span class="key">やり直した数:</span> 1回</li><li><span class="key">文書:</span> 2,440行</li><li><span class="key">コード:</span> 4,854行</li><li><span class="key">部品:</span> 70個</li><li><span class="key">テストケース:</span> 149件</li><li><span class="key">カバレージ:</span> 未計測</li><li><span class="key">時間:</span> 14時間</li><li><span class="key">出力トークン数:</span> 97万以上</li></ul></td>
+                <td data-label="ネコあそび"><ul class="facts"><li><span class="key">バージョン:</span> 0.0</li><li><span class="key">要件:</span> ネコが触っても止まらない、遊べるアプリを作る</li><li><span class="key">要件数:</span> 36件</li><li><span class="key">ステージ数:</span> 9</li><li><span class="key">やり直した数:</span> 0回</li><li><span class="key">文書:</span> 2,945行</li><li><span class="key">コード:</span> 4,203行</li><li><span class="key">部品:</span> 33個</li><li><span class="key">テストケース:</span> 122件</li><li><span class="key">カバレージ:</span> 86.6%</li><li><span class="key">時間:</span> 11時間</li><li><span class="key">出力トークン数:</span> 59万以上</li></ul></td>
+                <td data-label="ネコあるき"><ul class="facts"><li><span class="key">バージョン:</span> 1.0.0</li><li><span class="key">要件:</span> 歩いた道すじを、端末の中だけに記録する</li><li><span class="key">要件数:</span> 108件</li><li><span class="key">ステージ数:</span> 8</li><li><span class="key">やり直した数:</span> 12回</li><li><span class="key">文書:</span> 3,412行</li><li><span class="key">コード:</span> 4,150行</li><li><span class="key">部品:</span> 47個</li><li><span class="key">テストケース:</span> 150件</li><li><span class="key">カバレージ:</span> 49.5%</li><li><span class="key">時間:</span> 8時間</li><li><span class="key">出力トークン数:</span> 約99万</li></ul></td>
               </tr>
               <tr>
-                <td class="nowrap">Inception</td>
-                <td>reverse-engineering、requirements-analysis、refined-mockups、domain-design、units-generation、delivery-planning</td>
-                <td class="nowrap">完了</td>
+                <th scope="row">2回目</th>
+                <td class="none"></td>
+                <td data-label="ネコあそび"><ul class="facts"><li><span class="key">バージョン:</span> 0.1</li><li><span class="key">要件:</span> 獲物が、1匹ずつ自分で動く作りに変える</li><li><span class="key">要件数:</span> 28件</li><li><span class="key">ステージ数:</span> 8</li><li><span class="key">やり直した数:</span> 0回</li><li><span class="key">文書:</span> 1,551行</li><li><span class="key">コード:</span> +2,894行、−390行</li><li><span class="key">部品:</span> +25個</li><li><span class="key">テストケース:</span> 215件</li><li><span class="key">カバレージ:</span> 89.3%</li><li><span class="key">時間:</span> 12時間</li><li><span class="key">出力トークン数:</span> 約22万</li></ul></td>
+                <td data-label="ネコあるき"><ul class="facts"><li><span class="key">バージョン:</span> 2.0.0</li><li><span class="key">要件:</span> Google Play でも公開し、ログを、ユーザーの iCloud（または Google Drive）にも置く</li><li><span class="key">要件数:</span> 96件</li><li><span class="key">ステージ数:</span> 開発中</li><li><span class="key">やり直した数:</span> 開発中</li><li><span class="key">文書:</span> 開発中</li><li><span class="key">コード:</span> 開発中</li><li><span class="key">部品:</span> 開発中</li><li><span class="key">テストケース:</span> 開発中</li><li><span class="key">カバレージ:</span> 開発中</li><li><span class="key">時間:</span> 開発中</li><li><span class="key">出力トークン数:</span> 開発中</li></ul></td>
               </tr>
               <tr>
-                <td class="nowrap">Construction</td>
-                <td>functional-design、nfr-requirements、nfr-design、infrastructure-design</td>
-                <td class="nowrap">完了</td>
+                <th scope="row">3回目</th>
+                <td class="none"></td>
+                <td data-label="ネコあそび"><ul class="facts"><li><span class="key">バージョン:</span> 0.2</li><li><span class="key">要件:</span> カメラで見て、ネコが見ている間は遊びを続ける</li><li><span class="key">要件数:</span> 40件</li><li><span class="key">ステージ数:</span> 8</li><li><span class="key">やり直した数:</span> 2回</li><li><span class="key">文書:</span> 3,166行</li><li><span class="key">コード:</span> +2,452行、−86行</li><li><span class="key">部品:</span> +13個</li><li><span class="key">テストケース:</span> 281件</li><li><span class="key">カバレージ:</span> 86.0%</li><li><span class="key">時間:</span> 8時間</li><li><span class="key">出力トークン数:</span> 約23万</li></ul></td>
+                <td class="none"></td>
               </tr>
               <tr>
-                <td class="nowrap">Construction</td>
-                <td>code-generation</td>
-                <td class="nowrap">進行中</td>
+                <th scope="row">4回目</th>
+                <td class="none"></td>
+                <td data-label="ネコあそび"><ul class="facts"><li><span class="key">バージョン:</span> 0.3</li><li><span class="key">要件:</span> 獲物と動きを増やし、画面を作り直す</li><li><span class="key">要件数:</span> 93件</li><li><span class="key">ステージ数:</span> 17</li><li><span class="key">やり直した数:</span> 0回</li><li><span class="key">文書:</span> 57,175行</li><li><span class="key">コード:</span> +22,438行、−4,265行</li><li><span class="key">部品:</span> +135個</li><li><span class="key">テストケース:</span> 2,458件</li><li><span class="key">カバレージ:</span> 95.6%</li><li><span class="key">時間:</span> 109時間</li><li><span class="key">出力トークン数:</span> 691万以上</li></ul></td>
+                <td class="none"></td>
               </tr>
               <tr>
-                <td class="nowrap">Construction</td>
-                <td>build-and-test、ci-pipeline</td>
-                <td class="nowrap">これから</td>
+                <th scope="row">5回目</th>
+                <td class="none"></td>
+                <td data-label="ネコあそび"><ul class="facts"><li><span class="key">バージョン:</span> 0.3.1</li><li><span class="key">要件:</span> 0.3 の不具合を直す</li><li><span class="key">要件数:</span> 37件</li><li><span class="key">ステージ数:</span> 8</li><li><span class="key">やり直した数:</span> 3回</li><li><span class="key">文書:</span> 4,204行</li><li><span class="key">コード:</span> +927行、−276行</li><li><span class="key">部品:</span> +4個</li><li><span class="key">テストケース:</span> 2,813件</li><li><span class="key">カバレージ:</span> 95.7%</li><li><span class="key">時間:</span> 10時間</li><li><span class="key">出力トークン数:</span> 約176万</li></ul></td>
+                <td class="none"></td>
               </tr>
               <tr>
-                <td class="nowrap">Operation</td>
-                <td>deployment-pipeline、environment-provisioning、deployment-execution</td>
-                <td class="nowrap">これから</td>
+                <th scope="row">6回目</th>
+                <td class="none"></td>
+                <td data-label="ネコあそび"><ul class="facts"><li><span class="key">バージョン:</span> 0.4.0</li><li><span class="key">要件:</span> 獲物が出る順番を決められるようにする</li><li><span class="key">要件数:</span> 51件</li><li><span class="key">ステージ数:</span> 15</li><li><span class="key">やり直した数:</span> 1回</li><li><span class="key">文書:</span> 18,068行</li><li><span class="key">コード:</span> +4,739行、−898行</li><li><span class="key">部品:</span> +20個</li><li><span class="key">テストケース:</span> 4,086件</li><li><span class="key">カバレージ:</span> 96.2%</li><li><span class="key">時間:</span> 25時間</li><li><span class="key">出力トークン数:</span> 約567万</li></ul></td>
+                <td class="none"></td>
+              </tr>
+              <tr>
+                <th scope="row">7回目</th>
+                <td class="none"></td>
+                <td data-label="ネコあそび"><ul class="facts"><li><span class="key">バージョン:</span> 1.0.0</li><li><span class="key">要件:</span> App Store で公開する</li><li><span class="key">要件数:</span> 57件</li><li><span class="key">ステージ数:</span> 12</li><li><span class="key">やり直した数:</span> 0回</li><li><span class="key">文書:</span> 10,891行</li><li><span class="key">コード:</span> +2,838行、−805行</li><li><span class="key">部品:</span> +19個</li><li><span class="key">テストケース:</span> 4,402件</li><li><span class="key">カバレージ:</span> 95.9%</li><li><span class="key">時間:</span> 16時間</li><li><span class="key">出力トークン数:</span> 約398万</li></ul></td>
+                <td class="none"></td>
+              </tr>
+              <tr>
+                <th scope="row">8回目</th>
+                <td class="none"></td>
+                <td data-label="ネコあそび"><ul class="facts"><li><span class="key">バージョン:</span> 1.1.0</li><li><span class="key">要件:</span> Google Play で公開する</li><li><span class="key">要件数:</span> 69件</li><li><span class="key">ステージ数:</span> 11</li><li><span class="key">やり直した数:</span> 1回</li><li><span class="key">文書:</span> 10,365行</li><li><span class="key">コード:</span> +962行、−1,244行</li><li><span class="key">部品:</span> −1個</li><li><span class="key">テストケース:</span> 4,761件</li><li><span class="key">カバレージ:</span> 96.1%</li><li><span class="key">時間:</span> 16時間</li><li><span class="key">出力トークン数:</span> 約428万</li></ul></td>
+                <td class="none"></td>
+              </tr>
+              <tr>
+                <th scope="row">9回目</th>
+                <td class="none"></td>
+                <td data-label="ネコあそび"><ul class="facts"><li><span class="key">バージョン:</span> 1.1.1</li><li><span class="key">要件:</span> 記録を残すか選べるようにし、消せるようにする</li><li><span class="key">要件数:</span> 79件</li><li><span class="key">ステージ数:</span> 12</li><li><span class="key">やり直した数:</span> 0回</li><li><span class="key">文書:</span> 9,539行</li><li><span class="key">コード:</span> +2,059行、−385行</li><li><span class="key">部品:</span> +5個</li><li><span class="key">テストケース:</span> 5,147件</li><li><span class="key">カバレージ:</span> 96.4%</li><li><span class="key">時間:</span> 12時間</li><li><span class="key">出力トークン数:</span> 約305万</li></ul></td>
+                <td class="none"></td>
+              </tr>
+              <tr>
+                <th scope="row">10回目</th>
+                <td class="none"></td>
+                <td data-label="ネコあそび"><ul class="facts"><li><span class="key">バージョン:</span> 2.0.0</li><li><span class="key">要件:</span> サーバーをなくし、記録は端末と、ユーザーの iCloud（または Google Drive）に置く</li><li><span class="key">要件数:</span> 85件</li><li><span class="key">ステージ数:</span> 10</li><li><span class="key">やり直した数:</span> 0回</li><li><span class="key">文書:</span> 6,068行</li><li><span class="key">コード:</span> +4,937行、−7,690行</li><li><span class="key">部品:</span> +4個</li><li><span class="key">テストケース:</span> 4,679件</li><li><span class="key">カバレージ:</span> 96.5%</li><li><span class="key">時間:</span> 10時間</li><li><span class="key">出力トークン数:</span> 約190万</li></ul></td>
+                <td class="none"></td>
               </tr>
             </tbody>
           </table>
+        </div>
+        <ul class="notes">
+          <li>※ 要件は、2回目からは、主に前のバージョンから足す所と変える所です。1.1.1 だけは、アプリ全体の要件を書き直しました。</li>
+          <li>※ ステージ数には、どの開発でも必ず行う、準備の3ステージも入っています。</li>
+          <li>※ やり直した数は、一度承認したものを、開き直した回数です。</li>
+          <li>※ コードは、前のバージョンから足した行数（+）と、消した行数（−）です。テストのコードは入っていません。</li>
+          <li>※ 部品は、コードのファイルの数で、前のバージョンからの増減数です。</li>
+          <li>※ テストケースは、そのバージョンで流した件数です。毎回、前からあるテストも全部流しています。カバレージは、アプリ全体の数です。</li>
+          <li>※ 文書と時間は、そのバージョンの分です。時間は、AI と人が作業した目安です。</li>
+          <li>※ 出力トークン数は、AI が書いた量です。考えるために書いた分も入っています。「以上」は、記録の一部が残っていないものです。</li>
+        </ul>
+        <p class="back-top"><a href="#toc">↑ コンテンツ一覧に戻る</a></p>
+      </section>
+
+      <section id="stages" class="doc-section divided">
+        <h2 class="sec-title">各ステージで作られる成果物</h2>
+        <p class="body-text">ネコあそびの最初の PoC（1回目）では、次の成果物が作られました。</p>
+        <div class="table-wrap mb-4">
+          <table class="table w-720 stacked">
+            <thead>
+              <tr><th scope="col">ステージ</th><th scope="col">決めること・すること</th><th scope="col">主な成果物</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">intent-capture<br>（意図の把握）</th>
+                <td data-label="決めること・すること">15問に答えて、作る目的・範囲・成功の目安を決める</td>
+                <td class="nowrap" data-label="主な成果物"><code class="code-inline">intent-statement.md</code><br><code class="code-inline">stakeholder-map.md</code></td>
+              </tr>
+              <tr>
+                <th scope="row">rough-mockups<br>（ラフモックアップ）※</th>
+                <td data-label="決めること・すること">9問に答えて、画面のつながりと、おおまかな配置を決める</td>
+                <td class="nowrap" data-label="主な成果物"><code class="code-inline">user-flow.md</code><br><code class="code-inline">wireframes.md</code></td>
+              </tr>
+              <tr>
+                <th scope="row">requirements-analysis<br>（要件の分析）</th>
+                <td data-label="決めること・すること">8問に答えて、36件の要件を、番号と合格の基準を付けて決める</td>
+                <td class="nowrap" data-label="主な成果物"><code class="code-inline">requirements.md</code><br><code class="code-inline">traceability.json</code></td>
+              </tr>
+              <tr>
+                <th scope="row">refined-mockups<br>（詳細モックアップ）※</th>
+                <td data-label="決めること・すること">6問に答えて、画面と部品を、状態や色まで決める</td>
+                <td class="nowrap" data-label="主な成果物"><code class="code-inline">mockups.md</code><br><code class="code-inline">interaction-spec.md</code><br><code class="code-inline">design-system-mapping.md</code><br><code class="code-inline">accessibility-checklist.md</code></td>
+              </tr>
+              <tr>
+                <th scope="row">code-generation<br>（コード生成）</th>
+                <td data-label="決めること・すること">AI が計画を立てて、コードとテストを書く</td>
+                <td class="nowrap" data-label="主な成果物"><code class="code-inline">code-generation-plan.md</code><br><code class="code-inline">code-summary.md</code><br><code class="code-inline">unit-test-instructions.md</code><br><code class="code-inline">traceability.json</code></td>
+              </tr>
+              <tr>
+                <th scope="row">build-and-test<br>（ビルドとテスト）</th>
+                <td data-label="決めること・すること">ビルドとテストを動かし、人が実機で確かめる</td>
+                <td class="nowrap" data-label="主な成果物"><code class="code-inline">build-instructions.md</code><br><code class="code-inline">test-results.md</code><br><code class="code-inline">build-and-test-summary.md</code><br><code class="code-inline">cross-unit-traceability.md</code></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <ul class="notes mb-8">
+          <li>※ PoC プランにはないステージで、画面の下書きが必要だったので足しました。</li>
+        </ul>
+        <h3 class="sub-title">ウォーターフォールの設計は、AI-DLC のどこで行われるか</h3>
+        <div class="table-wrap mb-4">
+          <table class="table w-640 stacked">
+            <thead>
+              <tr><th scope="col" class="nowrap">設計するもの</th><th scope="col">基本設計にあたること</th><th scope="col">詳細設計にあたること</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">画面</th>
+                <td data-label="基本設計にあたること"><span class="semibold">rough-mockups・refined-mockups</span><br>画面のつながりと配置、状態や色</td>
+                <td data-label="詳細設計にあたること"><span class="semibold">functional-design</span><br>部品の組み立て、入力の確かめ</td>
+              </tr>
+              <tr>
+                <th scope="row">機能</th>
+                <td data-label="基本設計にあたること"><span class="semibold">domain-design</span><br>必要な部品と、それぞれの受け持ち</td>
+                <td data-label="詳細設計にあたること"><span class="semibold">functional-design</span><br>処理の流れと、業務の決まり</td>
+              </tr>
+              <tr>
+                <th scope="row">データモデル</th>
+                <td data-label="基本設計にあたること"><span class="semibold">domain-design</span><br>エンティティと、その持ち主・項目名</td>
+                <td data-label="詳細設計にあたること"><span class="semibold">functional-design</span><br>項目の型・制約、エンティティ同士の関係</td>
+              </tr>
+              <tr>
+                <th scope="row">API</th>
+                <td data-label="基本設計にあたること"><span class="semibold">contract-design</span><br>提供する側と使う側、受け渡すデータの形、失敗したときの扱い</td>
+                <td data-label="詳細設計にあたること"><span class="semibold">functional-design</span><br>API の中の処理と、業務の決まり</td>
+              </tr>
+              <tr>
+                <th scope="row">非機能</th>
+                <td data-label="基本設計にあたること"><span class="semibold">nfr-requirements</span><br>速さや安全性などの条件、使う技術</td>
+                <td data-label="詳細設計にあたること"><span class="semibold">nfr-design</span><br>条件を満たすための仕組み</td>
+              </tr>
+              <tr>
+                <th scope="row">インフラ</th>
+                <td data-label="基本設計にあたること"><span class="semibold">infrastructure-design</span><br>動かす環境、見守り方、公開の手順</td>
+                <td data-label="詳細設計にあたること"><span class="semibold">code-generation</span><br>環境を作るコード</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="body-text">要件定義は requirements-analysis と user-stories、作業計画は units-generation と delivery-planning、プログラムの作成と単体テストは code-generation、結合テストからあとは build-and-test で行います。</p>
+        <p class="back-top"><a href="#toc">↑ コンテンツ一覧に戻る</a></p>
+      </section>
+
+      <section id="poc-result" class="doc-section divided">
+        <h2 class="sec-title">PoC で分かったこと</h2>
+        <div class="stack">
+          <div class="card-soft">
+            <p class="card-title">「遊ぶ」の決め方が、あいまいだった</p>
+            <p class="card-text">ネコあそびの最初の PoC では、「ネコが1回5分以上、遊び続けること」を成功の目安にしました。「遊ぶ」とは、獲物をタップすることだと思い込んでいました。しかし、実際のネコは、タップせずに画面を見つめ、獲物が画面の外に出ると、消えた先を前足で確かめていました。</p>
+          </div>
+          <div class="card-soft">
+            <p class="card-title">分かったことを、次の回に生かした</p>
+            <p class="card-text">最初のアプリは、ネコが触らずに見つめていると、遊びが止まってしまいました。そこで3回目では、カメラでネコを見て、見ている間は遊びを続けるようにしました。</p>
+          </div>
+          <div class="card-soft">
+            <p class="card-title">PoC のコードは、捨てずに育てた</p>
+            <p class="card-text">PoC のコードは、確かめたら捨てるのが一般的です。早く確かめるために、テストや安全への備えを省いて作ることが多く、そのまま製品にすると、不具合が残りやすいためです。ネコあそびでは、捨てずに AI が直しながら育て、App Store で公開しました。</p>
+          </div>
         </div>
         <p class="back-top"><a href="#toc">↑ コンテンツ一覧に戻る</a></p>
       </section>
 
       <section id="numbering" class="doc-section divided">
-        <h2 class="sec-title">付番ルール</h2>
-        <p class="body-text">成果物の中の要素には、種類ごとに記号と番号が付きます。PoC（261103-cat-play-app）で使われたのは、次の5つです。</p>
-        <div class="table-wrap mb-4">
-          <table class="table w-560">
-            <thead>
-              <tr>
-                <th>記号</th>
-                <th>意味</th>
-                <th>例</th>
-                <th>どこで付くか</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td class="nowrap"><code class="code-inline">Q</code></td>
-                <td>質問</td>
-                <td class="nowrap"><code class="code-inline">Q8</code></td>
-                <td>各ステージの質問ファイル</td>
-              </tr>
-              <tr>
-                <td class="nowrap"><code class="code-inline">S</code></td>
-                <td>画面</td>
-                <td class="nowrap"><code class="code-inline">S4（飼い主メニュー）</code></td>
-                <td>rough-mockups、refined-mockups</td>
-              </tr>
-              <tr>
-                <td class="nowrap"><code class="code-inline">FR</code></td>
-                <td>機能要件（FR3 はグループ、FR3.1 は個別の項目）</td>
-                <td class="nowrap"><code class="code-inline">FR3.1</code></td>
-                <td>requirements-analysis</td>
-              </tr>
-              <tr>
-                <td class="nowrap"><code class="code-inline">NFR</code></td>
-                <td>非機能要件</td>
-                <td class="nowrap"><code class="code-inline">NFR2</code></td>
-                <td>requirements-analysis</td>
-              </tr>
-              <tr>
-                <td class="nowrap"><code class="code-inline">R-</code></td>
-                <td>レビューの指摘（重大度 Major / Minor 付き）</td>
-                <td class="nowrap"><code class="code-inline">R-01</code></td>
-                <td>各ステージの reviews/</td>
-              </tr>
-            </tbody>
-          </table>
+        <h2 class="sec-title">質問からテストまで、番号でたどれる</h2>
+        <p class="body-text">要件や設計には、種類ごとに番号が付き、上流のステージから下流のステージへ引き継がれます。いちばん多くのステージを通した、ネコあそびの4回目では、次のようにつながりました。</p>
+        <div class="flow-wrap">
+          <svg class="flow flow-wide" viewBox="0 0 660 904" width="660" height="904" role="img" aria-label="requirements-analysis から build-and-test まで、11のステージを順に通って、番号が引き継がれる流れの図">
+            <defs><marker id="flow-wide-a" viewBox="0 0 8 8" refX="3" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path class="fa" d="M0 0L8 4L0 8Z"/></marker></defs>
+            <rect class="fb up" x="1" y="1" width="658" height="62" rx="8"/>
+            <text class="st" x="16" y="23">requirements-analysis</text>
+            <text class="la" x="16" y="46">Q<tspan class="de" dx="6">質問と答え</tspan><tspan dx="8">→</tspan><tspan dx="8">FR・NFR</tspan><tspan class="de" dx="6">機能要件・非機能要件</tspan></text>
+            <text class="ex" x="644" y="27" text-anchor="end">Q4 → FR5.1</text>
+            <text class="ex" x="644" y="47" text-anchor="end">Q14 → NFR4</text>
+            <path class="fl" d="M330.0 63V80" marker-end="url(#flow-wide-a)"/>
+            <rect class="fb" x="1" y="85" width="658" height="62" rx="8"/>
+            <text class="st" x="16" y="107">domain-design</text>
+            <text class="la" x="16" y="130">FR<tspan class="de" dx="6">機能要件</tspan><tspan dx="8">→</tspan><tspan dx="8">部品・データ、ADR</tspan><tspan class="de" dx="6">受け持つ所、設計の判断</tspan></text>
+            <text class="ex" x="644" y="111" text-anchor="end">FR5.1 → PreySetup</text>
+            <text class="ex" x="644" y="131" text-anchor="end">ADR-001</text>
+            <path class="fl" d="M330.0 147V164" marker-end="url(#flow-wide-a)"/>
+            <rect class="fb" x="1" y="169" width="658" height="62" rx="8"/>
+            <text class="st" x="16" y="191">units-generation</text>
+            <text class="la" x="16" y="214">FR<tspan class="de" dx="6">機能要件</tspan><tspan dx="8">→</tspan><tspan dx="8">U</tspan><tspan class="de" dx="6">ユニット（作業の単位）</tspan></text>
+            <text class="ex" x="644" y="205" text-anchor="end">FR5.1 → U3</text>
+            <path class="fl" d="M330.0 231V248" marker-end="url(#flow-wide-a)"/>
+            <rect class="fb" x="1" y="253" width="658" height="62" rx="8"/>
+            <text class="st" x="16" y="275">contract-design ※</text>
+            <text class="la" x="16" y="298">U<tspan class="de" dx="6">ユニット</tspan><tspan dx="8">→</tspan><tspan dx="8">C</tspan><tspan class="de" dx="6">ユニット同士の取り決め</tspan></text>
+            <text class="ex" x="644" y="289" text-anchor="end">U1・U2 → C2</text>
+            <path class="fl" d="M330.0 315V332" marker-end="url(#flow-wide-a)"/>
+            <rect class="fb" x="1" y="337" width="658" height="62" rx="8"/>
+            <text class="st" x="16" y="359">delivery-planning</text>
+            <text class="la" x="16" y="382">U<tspan class="de" dx="6">ユニット</tspan><tspan dx="8">→</tspan><tspan dx="8">B</tspan><tspan class="de" dx="6">作る順番（Bolt）</tspan></text>
+            <text class="ex" x="644" y="373" text-anchor="end">U3 → B5</text>
+            <path class="fl" d="M330.0 399V416" marker-end="url(#flow-wide-a)"/>
+            <rect class="fb" x="1" y="421" width="658" height="62" rx="8"/>
+            <text class="st" x="16" y="443">functional-design</text>
+            <text class="la" x="16" y="466">FR<tspan class="de" dx="6">機能要件</tspan><tspan dx="8">→</tspan><tspan dx="8">BR・WF</tspan><tspan class="de" dx="6">決まり・処理の流れ</tspan></text>
+            <text class="ex" x="644" y="457" text-anchor="end">FR5.1 → BR3.1</text>
+            <path class="fl" d="M330.0 483V500" marker-end="url(#flow-wide-a)"/>
+            <rect class="fb" x="1" y="505" width="658" height="62" rx="8"/>
+            <text class="st" x="16" y="527">nfr-requirements</text>
+            <text class="la" x="16" y="550">NFR<tspan class="de" dx="6">非機能要件</tspan><tspan dx="8">→</tspan><tspan dx="8">NFR x.y</tspan><tspan class="de" dx="6">細かい条件</tspan></text>
+            <text class="ex" x="644" y="541" text-anchor="end">NFR4 → NFR4.1</text>
+            <path class="fl" d="M330.0 567V584" marker-end="url(#flow-wide-a)"/>
+            <rect class="fb" x="1" y="589" width="658" height="62" rx="8"/>
+            <text class="st" x="16" y="611">nfr-design</text>
+            <text class="la" x="16" y="634">NFR x.y<tspan class="de" dx="6">細かい条件</tspan><tspan dx="8">→</tspan><tspan dx="8">SD・PD・SC</tspan><tspan class="de" dx="6">安全・速さ・規模の設計</tspan></text>
+            <text class="ex" x="644" y="625" text-anchor="end">NFR4.1 → SC6</text>
+            <path class="fl" d="M330.0 651V668" marker-end="url(#flow-wide-a)"/>
+            <rect class="fb" x="1" y="673" width="658" height="62" rx="8"/>
+            <text class="st" x="16" y="695">infrastructure-design</text>
+            <text class="la" x="16" y="718">NFR x.y<tspan class="de" dx="6">細かい条件</tspan><tspan dx="8">→</tspan><tspan dx="8">環境の設計</tspan><tspan class="de" dx="6">動かす環境の設定</tspan></text>
+            <text class="ex" x="644" y="709" text-anchor="end">NFR4.1 → ログインの設定</text>
+            <path class="fl" d="M330.0 735V752" marker-end="url(#flow-wide-a)"/>
+            <rect class="fb up" x="1" y="757" width="658" height="62" rx="8"/>
+            <text class="st" x="16" y="779">code-generation</text>
+            <text class="la" x="16" y="802">FR・BR・NFR x.y<tspan dx="8">→</tspan><tspan dx="8">コードとテスト</tspan></text>
+            <text class="ex" x="644" y="783" text-anchor="end">BR3.1 → rules.ts</text>
+            <text class="ex" x="644" y="803" text-anchor="end">NFR4.1 → config.toml</text>
+            <path class="fl" d="M330.0 819V836" marker-end="url(#flow-wide-a)"/>
+            <rect class="fb" x="1" y="841" width="658" height="62" rx="8"/>
+            <text class="st" x="16" y="863">build-and-test</text>
+            <text class="la" x="16" y="886">FR・NFR<tspan dx="8">→</tspan><tspan dx="8">つながりの確かめ</tspan><tspan class="de" dx="6">コードとテストまで届いているか</tspan></text>
+          </svg>
+          <svg class="flow flow-narrow" viewBox="0 0 290 1058" width="290" height="1058" role="img" aria-label="requirements-analysis から build-and-test まで、11のステージを順に通って、番号が引き継がれる流れの図">
+            <defs><marker id="flow-narrow-a" viewBox="0 0 8 8" refX="3" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path class="fa" d="M0 0L8 4L0 8Z"/></marker></defs>
+            <rect class="fb up" x="1" y="1" width="288" height="76" rx="8"/>
+            <text class="st" x="12" y="17">requirements-analysis</text>
+            <text class="la" x="12" y="35">Q → FR・NFR</text>
+            <text class="de" x="12" y="52">質問と答え → 機能要件・非機能要件</text>
+            <text class="ex" x="12" y="68">Q4 → FR5.1、Q14 → NFR4</text>
+            <path class="fl" d="M145.0 77V94" marker-end="url(#flow-narrow-a)"/>
+            <rect class="fb" x="1" y="99" width="288" height="76" rx="8"/>
+            <text class="st" x="12" y="115">domain-design</text>
+            <text class="la" x="12" y="133">FR → 部品・データ、ADR</text>
+            <text class="de" x="12" y="150">機能要件 → 受け持つ所、設計の判断</text>
+            <text class="ex" x="12" y="166">FR5.1 → PreySetup、ADR-001</text>
+            <path class="fl" d="M145.0 175V192" marker-end="url(#flow-narrow-a)"/>
+            <rect class="fb" x="1" y="197" width="288" height="76" rx="8"/>
+            <text class="st" x="12" y="213">units-generation</text>
+            <text class="la" x="12" y="231">FR → U</text>
+            <text class="de" x="12" y="248">機能要件 → ユニット（作業の単位）</text>
+            <text class="ex" x="12" y="264">FR5.1 → U3</text>
+            <path class="fl" d="M145.0 273V290" marker-end="url(#flow-narrow-a)"/>
+            <rect class="fb" x="1" y="295" width="288" height="76" rx="8"/>
+            <text class="st" x="12" y="311">contract-design ※</text>
+            <text class="la" x="12" y="329">U → C</text>
+            <text class="de" x="12" y="346">ユニット → ユニット同士の取り決め</text>
+            <text class="ex" x="12" y="362">U1・U2 → C2</text>
+            <path class="fl" d="M145.0 371V388" marker-end="url(#flow-narrow-a)"/>
+            <rect class="fb" x="1" y="393" width="288" height="76" rx="8"/>
+            <text class="st" x="12" y="409">delivery-planning</text>
+            <text class="la" x="12" y="427">U → B</text>
+            <text class="de" x="12" y="444">ユニット → 作る順番（Bolt）</text>
+            <text class="ex" x="12" y="460">U3 → B5</text>
+            <path class="fl" d="M145.0 469V486" marker-end="url(#flow-narrow-a)"/>
+            <rect class="fb" x="1" y="491" width="288" height="76" rx="8"/>
+            <text class="st" x="12" y="507">functional-design</text>
+            <text class="la" x="12" y="525">FR → BR・WF</text>
+            <text class="de" x="12" y="542">機能要件 → 決まり・処理の流れ</text>
+            <text class="ex" x="12" y="558">FR5.1 → BR3.1</text>
+            <path class="fl" d="M145.0 567V584" marker-end="url(#flow-narrow-a)"/>
+            <rect class="fb" x="1" y="589" width="288" height="76" rx="8"/>
+            <text class="st" x="12" y="605">nfr-requirements</text>
+            <text class="la" x="12" y="623">NFR → NFR x.y</text>
+            <text class="de" x="12" y="640">非機能要件 → 細かい条件</text>
+            <text class="ex" x="12" y="656">NFR4 → NFR4.1</text>
+            <path class="fl" d="M145.0 665V682" marker-end="url(#flow-narrow-a)"/>
+            <rect class="fb" x="1" y="687" width="288" height="76" rx="8"/>
+            <text class="st" x="12" y="703">nfr-design</text>
+            <text class="la" x="12" y="721">NFR x.y → SD・PD・SC</text>
+            <text class="de" x="12" y="738">細かい条件 → 安全・速さ・規模の設計</text>
+            <text class="ex" x="12" y="754">NFR4.1 → SC6</text>
+            <path class="fl" d="M145.0 763V780" marker-end="url(#flow-narrow-a)"/>
+            <rect class="fb" x="1" y="785" width="288" height="76" rx="8"/>
+            <text class="st" x="12" y="801">infrastructure-design</text>
+            <text class="la" x="12" y="819">NFR x.y → 環境の設計</text>
+            <text class="de" x="12" y="836">細かい条件 → 動かす環境の設定</text>
+            <text class="ex" x="12" y="852">NFR4.1 → ログインの設定</text>
+            <path class="fl" d="M145.0 861V878" marker-end="url(#flow-narrow-a)"/>
+            <rect class="fb up" x="1" y="883" width="288" height="76" rx="8"/>
+            <text class="st" x="12" y="899">code-generation</text>
+            <text class="la" x="12" y="917">FR・BR・NFR x.y → コードとテスト</text>
+            <text class="ex" x="12" y="934">BR3.1 → rules.ts、NFR4.1 → config.toml</text>
+            <path class="fl" d="M145.0 959V976" marker-end="url(#flow-narrow-a)"/>
+            <rect class="fb" x="1" y="981" width="288" height="76" rx="8"/>
+            <text class="st" x="12" y="997">build-and-test</text>
+            <text class="la" x="12" y="1015">FR・NFR → つながりの確かめ</text>
+            <text class="de" x="12" y="1032">コードとテストまで届いているか</text>
+          </svg>
         </div>
-        <ul class="list small flush">
-          <li>要件は、FR / NFR の番号が、そのあとのステージでも、そのまま使われます。code-generation では、すべての FR / NFR が、どのコードで満たされたかを traceability.json に記録し（例: FR1.1 → src/data/authRepository.ts）、build-and-test では、test-results.md の各項目に、確かめた FR / NFR の番号が付きます。実装とテストのステージでは、新しい記号は作りません。</li>
-          <li>根拠の記し方: [Q8]（質問への回答）、[desc]（最初の説明）、[scope]（作業の進め方）、[assumption]（確かめていない点）</li>
-          <li>このほかに、ユニットごとに設計を進める開発（PoC の先）では、C（コンポーネント）、U（ユニット）、B（Bolt）など、記号が増えます。</li>
+        <div class="stack mb-4">
+          <div class="card-soft">
+            <p class="card-title">例1：獲物が同時に出る数</p>
+            <ul class="list small tight flush">
+              <li><span class="semibold">Q4</span>：同時に出る数の範囲と、初めの値は？ → 1〜20匹。初めは1匹</li>
+              <li><span class="semibold">FR5.1</span>：同時に出る数を、1〜20匹で、1匹ずつ選べる</li>
+              <li><span class="semibold">PreySetup</span>：獲物ごとの設定（数・大きさ・速さなど）を入れるデータの名前</li>
+              <li><span class="semibold">ADR-001</span>：獲物の動きや数の計算を、どの部品に置くかの判断</li>
+              <li><span class="semibold">U3</span>：「端末の設定」のユニット。獲物の設定の決まりと保存を受け持つ</li>
+              <li><span class="semibold">B5</span>：「端末の設定」のユニットを、5番目に作る</li>
+              <li><span class="semibold">BR3.1</span>：同時に出る数は、1〜20匹の整数だけ。範囲の外には変えられない</li>
+            </ul>
+          </div>
+          <div class="card-soft">
+            <p class="card-title">例2：アカウントの作りすぎを防ぐ</p>
+            <ul class="list small tight flush">
+              <li><span class="semibold">Q14</span>：登録なしで始められるアカウントを、作れる数の上限は？ → 1つの IP アドレスごとに、1時間の上限を決める</li>
+              <li><span class="semibold">NFR4</span>：上限を超えたら、新しいアカウントを作れないようにする</li>
+              <li><span class="semibold">NFR4.1</span>：上限を超えた分は、作らずに断り、アプリにそのことを伝える</li>
+              <li><span class="semibold">SC6</span>：上限などの設定を1つのファイルにまとめ、本番と試しの環境に同じ値を入れる</li>
+            </ul>
+          </div>
+        </div>
+        <ul class="notes">
+          <li>※ contract-design だけは、ネコあるきの2回目の例です。C2 は「記録の保存」の取り決めで、U1 が用意し、U2 などが使います。</li>
+          <li>※ user-stories を通した回では、FR と BR の間に、US（ユーザーストーリー）と AC（合格の条件）が入ります。</li>
         </ul>
         <p class="back-top"><a href="#toc">↑ コンテンツ一覧に戻る</a></p>
       </section>
 
-      <section id="common" class="doc-section divided">
-        <h2 class="sec-title">ステージをまたいで共通の仕組み</h2>
+      <section id="parallel" class="doc-section divided">
+        <h2 class="sec-title">ユニットは、並列に開発できる</h2>
+        <p class="body-text">functional-design から code-generation までは、ユニットごとに進みます。お互いに依存しないユニットは、並列に開発できます。ネコあそびの4回目は、10のユニットに分かれ、最大4並列で開発できる分け方でした。</p>
+        <div class="flow-wrap">
+          <svg class="flow flow-wide" viewBox="0 0 600 444" width="600" height="444" role="img" aria-label="U1・U4・U5・U10 の4つを同時に始められる。U1 のあとに U2、U3 と続き、U3 と U5 が終わると U6、U7 と続く。U9 は U7 のあと、U8 は U7 と U4 のあとに作る流れの図">
+            <defs><marker id="flow-wide-p" viewBox="0 0 8 8" refX="3" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path class="fa" d="M0 0L8 4L0 8Z"/></marker></defs>
+            <rect class="fb up" x="1" y="1" width="139" height="52" rx="8"/>
+            <text class="st" x="70.5" y="21" text-anchor="middle">U1</text>
+            <text class="la" x="70.5" y="39" text-anchor="middle">獲物の土台</text>
+            <rect class="fb" x="1" y="79" width="139" height="52" rx="8"/>
+            <text class="st" x="70.5" y="99" text-anchor="middle">U2</text>
+            <text class="la" x="70.5" y="117" text-anchor="middle">新しい獲物</text>
+            <rect class="fb" x="1" y="157" width="139" height="52" rx="8"/>
+            <text class="st" x="70.5" y="177" text-anchor="middle">U3</text>
+            <text class="la" x="70.5" y="195" text-anchor="middle">端末の設定</text>
+            <rect class="fb up" x="154" y="1" width="139" height="208" rx="8"/>
+            <text class="st" x="223.5" y="99" text-anchor="middle">U5</text>
+            <text class="la" x="223.5" y="117" text-anchor="middle">サーバー</text>
+            <rect class="fb up" x="307" y="1" width="139" height="364" rx="8"/>
+            <text class="st" x="376.5" y="177" text-anchor="middle">U4</text>
+            <text class="la" x="376.5" y="195" text-anchor="middle">カメラの見分け</text>
+            <rect class="fb up" x="460" y="1" width="139" height="442" rx="8"/>
+            <text class="st" x="529.5" y="216" text-anchor="middle">U10</text>
+            <text class="la" x="529.5" y="234" text-anchor="middle">公開の準備</text>
+            <rect class="fb" x="1" y="235" width="292" height="52" rx="8"/>
+            <text class="st" x="147" y="255" text-anchor="middle">U6</text>
+            <text class="la" x="147" y="273" text-anchor="middle">アカウントと記録</text>
+            <rect class="fb" x="1" y="313" width="292" height="52" rx="8"/>
+            <text class="st" x="147" y="333" text-anchor="middle">U7</text>
+            <text class="la" x="147" y="351" text-anchor="middle">アプリの画面</text>
+            <rect class="fb" x="1" y="391" width="139" height="52" rx="8"/>
+            <text class="st" x="70.5" y="411" text-anchor="middle">U9</text>
+            <text class="la" x="70.5" y="429" text-anchor="middle">獲物の設定画面</text>
+            <rect class="fb" x="154" y="391" width="292" height="52" rx="8"/>
+            <text class="st" x="300" y="411" text-anchor="middle">U8</text>
+            <text class="la" x="300" y="429" text-anchor="middle">遊びの画面</text>
+            <path class="fl" d="M70.5 53V74" marker-end="url(#flow-wide-p)"/>
+            <path class="fl" d="M70.5 131V152" marker-end="url(#flow-wide-p)"/>
+            <path class="fl" d="M70.5 209V230" marker-end="url(#flow-wide-p)"/>
+            <path class="fl" d="M223.5 209V230" marker-end="url(#flow-wide-p)"/>
+            <path class="fl" d="M70.5 287V308" marker-end="url(#flow-wide-p)"/>
+            <path class="fl" d="M70.5 365V386" marker-end="url(#flow-wide-p)"/>
+            <path class="fl" d="M223.5 365V386" marker-end="url(#flow-wide-p)"/>
+            <path class="fl" d="M376.5 365V386" marker-end="url(#flow-wide-p)"/>
+          </svg>
+          <svg class="flow flow-narrow" viewBox="0 0 290 444" width="290" height="444" role="img" aria-label="U1・U4・U5・U10 の4つを同時に始められる。U1 のあとに U2、U3 と続き、U3 と U5 が終わると U6、U7 と続く。U9 は U7 のあと、U8 は U7 と U4 のあとに作る流れの図">
+            <defs><marker id="flow-narrow-p" viewBox="0 0 8 8" refX="3" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path class="fa" d="M0 0L8 4L0 8Z"/></marker></defs>
+            <rect class="fb up" x="1" y="1" width="66" height="52" rx="8"/>
+            <text class="st" x="34" y="15" text-anchor="middle">U1</text>
+            <text class="la" x="34" y="30" text-anchor="middle">獲物の</text>
+            <text class="la" x="34" y="45" text-anchor="middle">土台</text>
+            <rect class="fb" x="1" y="79" width="66" height="52" rx="8"/>
+            <text class="st" x="34" y="93" text-anchor="middle">U2</text>
+            <text class="la" x="34" y="108" text-anchor="middle">新しい</text>
+            <text class="la" x="34" y="123" text-anchor="middle">獲物</text>
+            <rect class="fb" x="1" y="157" width="66" height="52" rx="8"/>
+            <text class="st" x="34" y="171" text-anchor="middle">U3</text>
+            <text class="la" x="34" y="186" text-anchor="middle">端末の</text>
+            <text class="la" x="34" y="201" text-anchor="middle">設定</text>
+            <rect class="fb up" x="75" y="1" width="66" height="208" rx="8"/>
+            <text class="st" x="108" y="100.5" text-anchor="middle">U5</text>
+            <text class="la" x="108" y="115.5" text-anchor="middle">サーバー</text>
+            <rect class="fb up" x="149" y="1" width="66" height="364" rx="8"/>
+            <text class="st" x="182" y="171" text-anchor="middle">U4</text>
+            <text class="la" x="182" y="186" text-anchor="middle">カメラの</text>
+            <text class="la" x="182" y="201" text-anchor="middle">見分け</text>
+            <rect class="fb up" x="223" y="1" width="66" height="442" rx="8"/>
+            <text class="st" x="256" y="210" text-anchor="middle">U10</text>
+            <text class="la" x="256" y="225" text-anchor="middle">公開の</text>
+            <text class="la" x="256" y="240" text-anchor="middle">準備</text>
+            <rect class="fb" x="1" y="235" width="140" height="52" rx="8"/>
+            <text class="st" x="71" y="256.5" text-anchor="middle">U6</text>
+            <text class="la" x="71" y="271.5" text-anchor="middle">アカウントと記録</text>
+            <rect class="fb" x="1" y="313" width="140" height="52" rx="8"/>
+            <text class="st" x="71" y="334.5" text-anchor="middle">U7</text>
+            <text class="la" x="71" y="349.5" text-anchor="middle">アプリの画面</text>
+            <rect class="fb" x="1" y="391" width="66" height="52" rx="8"/>
+            <text class="st" x="34" y="405" text-anchor="middle">U9</text>
+            <text class="la" x="34" y="420" text-anchor="middle">獲物の</text>
+            <text class="la" x="34" y="435" text-anchor="middle">設定画面</text>
+            <rect class="fb" x="75" y="391" width="140" height="52" rx="8"/>
+            <text class="st" x="145" y="412.5" text-anchor="middle">U8</text>
+            <text class="la" x="145" y="427.5" text-anchor="middle">遊びの画面</text>
+            <path class="fl" d="M34 53V74" marker-end="url(#flow-narrow-p)"/>
+            <path class="fl" d="M34 131V152" marker-end="url(#flow-narrow-p)"/>
+            <path class="fl" d="M34 209V230" marker-end="url(#flow-narrow-p)"/>
+            <path class="fl" d="M108 209V230" marker-end="url(#flow-narrow-p)"/>
+            <path class="fl" d="M34 287V308" marker-end="url(#flow-narrow-p)"/>
+            <path class="fl" d="M34 365V386" marker-end="url(#flow-narrow-p)"/>
+            <path class="fl" d="M108 365V386" marker-end="url(#flow-narrow-p)"/>
+            <path class="fl" d="M182 365V386" marker-end="url(#flow-narrow-p)"/>
+          </svg>
+        </div>
+        <ul class="notes">
+          <li>※ 1人で開発しているので、実際は1つずつ順に進めました。</li>
+        </ul>
+        <p class="back-top"><a href="#toc">↑ コンテンツ一覧に戻る</a></p>
+      </section>
+
+      <section id="knowhow" class="doc-section divided">
+        <h2 class="sec-title">AI-DLC 開発ノウハウ</h2>
         <ul class="list flush">
-          <li>質問には番号（Q1…）と分類（[プロダクト] / [プロジェクト運営] / [事業]）が付き、選択肢は A〜D と X（Other）です。</li>
-          <li>回答をまとめたあと、「Looks correct / Request changes」を選びます。</li>
-          <li>各ステージの終わりに、承認（Approve）か、変更の依頼（Request Changes）を選びます。変更を頼むと、そのステージをやり直して、もう一度、承認を求められます。この開発では、intent-capture で1回、rough-mockups で2回、requirements-analysis で1回、refined-mockups で2回、変更を頼みました。code-generation と build-and-test は、1回で承認しました。</li>
-          <li>決まっていない点が残ると、「Accept assumptions / Convert to follow-up questions」を選びます。後者を選ぶと、質問が続きの番号で追加されます（このステージでは Q9〜Q15）。</li>
-          <li>成果物の各記述には、根拠の質問番号（[Q2] など）が付きます。</li>
-          <li>末尾の「Assumptions &amp; Open Questions（申し送り事項）」に、確かめていない前提や未解決の点が [assumption] として残り、次のステージへ引き継がれます。</li>
+          <li><span class="semibold">ステージを絞り、小さく繰り返す。</span><br>ネコあるきは、5つのステージ（要件定義、コード生成、テスト、公開の準備、公開）に絞りました。要件定義へ9回、コード生成へ3回戻りました。理由は、実機で試して見つけた直しと機能の追加が7回、App Store で公開するための変更が5回です。約8時間で、最初の版を公開できる形にしました。</li>
+          <li><span class="semibold">質問に答える前に、One-way door か Two-way door かを見分ける。</span><br>AI-DLC の質問には、すぐに答えられないものが多く、「おすすめ」の回答を安易に選ぶのも避けたいところです。AWS は、決定を2つに分けて考えることを勧めています。
+            <ul class="list">
+              <li>Two-way door：後から変えるコストが少ない決定。必要な情報の7割がそろったら、時間をかけずに決めます。</li>
+              <li>One-way door：後から変えるのが難しく、多くのコストがかかる決定。時間をかけて、慎重に決めます。</li>
+            </ul>
+            見分けるのが難しい質問もありますが、多くは Two-way door です。非機能に関する質問は、One-way door であることが多いです。</li>
+          <li><span class="semibold">シンプルに考える。</span><br>AI-DLC が作る機能設計、非機能設計、コード生成計画は、必要以上に複雑になる傾向がありました。成果物を必ず確認し、理解できない定義があれば、「これって必要？」と聞きます。多くはレアケースの定義で、その一部は、修正したり、考慮から外したりすることがあります。</li>
+          <li><span class="semibold">自動テストの範囲を広げる。</span><br>AI-DLC は、人間が行うと1週間以上かかる量のテスト項目を、実機テストに挙げることがあります。その多くは、シミュレータで確認できるものや、実機で自動テストができるものです。そこで、AI-DLC とは別に、実機テストを支援する LLM のセッションを用意し、シミュレータと実機での自動テストを任せます。人間が必ず行うテストはわずかになり、ユーザー体験の確認に注力できます。</li>
+          <li><span class="semibold">機能が揃ったタイミングで、user-stories を実施する。</span><br>user-stories を実施しないと、自動テストでの不具合検出率が下がり、人間のテストでの不具合検出率が上がります。最悪の場合は、テストをすり抜ける不具合が発生します。</li>
         </ul>
         <p class="back-top"><a href="#toc">↑ コンテンツ一覧に戻る</a></p>
       </section>

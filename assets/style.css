@@ -879,3 +879,19 @@ html.dark .dark\:hover\:bg-purple-700:hover { background-color: #7e22ce; }
   .lg\:w-48 { width: 12rem; }
 }
 /* ===== 小さな部品ここまで ===== */
+@media (min-width: 768px) { .table.apps td { width: 29%; } }
+.facts .key { color: var(--fg-muted); }
+@media (max-width: 767.98px) { .table.stacked td.none { display: none; } .table.stacked td.nowrap { white-space: normal; } }
+.table th.nowrap { white-space: nowrap; }
+.flow-wrap { margin-bottom: 1rem; }
+.flow { display: block; max-width: 100%; height: auto; margin-inline: auto; }
+.flow-narrow { display: none; }
+.flow .fb { fill: var(--bg-soft); stroke: var(--border-inner); stroke-width: 1.5; }
+.flow .fb.up { stroke: var(--accent); }
+.flow .fl { fill: none; stroke: var(--fg-muted); stroke-width: 1.5; }
+.flow .fa { fill: var(--fg-muted); }
+.flow .st { font-size: 12px; fill: var(--accent); }
+.flow .la { font-size: 15px; font-weight: 600; fill: var(--fg-heading); }
+.flow .de { font-size: 13px; font-weight: 400; fill: var(--fg-body); }
+.flow .ex { font-size: 12.5px; fill: var(--fg-muted); }
+@media (max-width: 767.98px) { .flow-wide { display: none; } .flow-narrow { display: block; } .flow-narrow .st { font-size: 10px; } .flow-narrow .la { font-size: 13px; } .flow-narrow .de { font-size: 11.5px; } .flow-narrow .ex { font-size: 11px; } }
